@@ -1,0 +1,76 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "app_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StudyHub"
+          }
+        }
+      }
+    },
+    "smoke_test_error_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database verification failed"
+          }
+        }
+      }
+    },
+    "smoke_test_error_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database Check Failed"
+          }
+        }
+      }
+    },
+    "smoke_test_loading" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifying local database..."
+          }
+        }
+      }
+    },
+    "smoke_test_loading_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running local database smoke test"
+          }
+        }
+      }
+    },
+    "smoke_test_success_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database verification succeeded"
+          }
+        }
+      }
+    },
+    "smoke_test_success_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local Database Ready"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
