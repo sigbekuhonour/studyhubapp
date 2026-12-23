@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">StudyHub</string>
+    <string name="smoke_test_title">StudyHub Offline Database</string>
+    <string name="smoke_test_loading">Verifying local database…</string>
+    <string name="smoke_test_error">Database verification failed: %1$s</string>
+    <string name="smoke_test_status_description">Local database verification status</string>
+</resources>

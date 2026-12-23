@@ -14,3 +14,9 @@
 .cxx
 local.properties
 .claude/settings.local.json
+.kotlin/
+**/build/
+**/release/
+*.aab
+*.apk
+**/xcuserdata/
