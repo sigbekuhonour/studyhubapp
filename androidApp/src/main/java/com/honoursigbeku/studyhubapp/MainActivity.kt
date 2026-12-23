@@ -14,23 +14,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.honoursigbeku.studyhubapp.data.database.DatabaseFactory
-import com.honoursigbeku.studyhubapp.data.database.SmokeTestRunner
-import com.honoursigbeku.studyhubapp.data.database.StudyHubDatabase
-import com.honoursigbeku.studyhubapp.data.database.createStudyHubDatabase
+import com.honoursigbeku.studyhubapp.di.AndroidAppContainer
 import com.honoursigbeku.studyhubapp.ui.screens.smoketest.SmokeTestScreen
 import com.honoursigbeku.studyhubapp.ui.screens.smoketest.SmokeTestUiState
 import com.honoursigbeku.studyhubapp.ui.theme.StudyHubAppTheme
 import kotlinx.coroutines.CancellationException
 
 class MainActivity : ComponentActivity() {
-    private lateinit var database: StudyHubDatabase
+    private lateinit var appContainer: AndroidAppContainer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
         enableEdgeToEdge()
-        database = createStudyHubDatabase(DatabaseFactory(applicationContext))
+        appContainer = AndroidAppContainer(applicationContext)
 
         setContent {
             StudyHubAppTheme {
@@ -38,7 +35,7 @@ class MainActivity : ComponentActivity() {
 
                 LaunchedEffect(Unit) {
                     uiState = try {
-                        val result = SmokeTestRunner(database.smokeTestDao()).run()
+                        val result = appContainer.verifyBootstrapStatus()
                         SmokeTestUiState.Success(result)
                     } catch (cancellation: CancellationException) {
                         throw cancellation
@@ -58,8 +55,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        if (::database.isInitialized) {
-            database.close()
+        if (::appContainer.isInitialized) {
+            appContainer.close()
         }
         super.onDestroy()
     }
