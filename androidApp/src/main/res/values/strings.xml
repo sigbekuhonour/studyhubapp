@@ -1,7 +1,189 @@
 <resources>
     <string name="app_name">StudyHub</string>
-    <string name="smoke_test_title">StudyHub Offline Database</string>
-    <string name="smoke_test_loading">Verifying local database…</string>
-    <string name="smoke_test_error">Database verification failed: %1$s</string>
-    <string name="smoke_test_status_description">Local database verification status</string>
+
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_create">Create</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_back_cd">Navigate back</string>
+    <string name="common_dismiss_error_cd">Dismiss error message</string>
+    <string name="common_clear_search_cd">Clear search query</string>
+    <string name="common_more_actions_cd">More actions for %1$s</string>
+
+    <string name="entry_error_title">Unable to open workspace</string>
+    <string name="entry_error_subtitle">StudyHub could not read your on-device database.</string>
+
+    <string name="error_blank_folder_name">Enter a folder name before saving.</string>
+    <string name="error_folder_name_too_long">Folder name is too long. Choose a shorter name.</string>
+    <string name="error_duplicate_folder_name">A folder with that name already exists.</string>
+    <string name="error_blank_card_prompt">Enter a question for the flashcard.</string>
+    <string name="error_blank_card_answer">Enter an answer for the flashcard.</string>
+    <string name="error_system_folder_protected">System folders cannot be modified.</string>
+    <string name="error_note_not_found">This note could not be found.</string>
+    <string name="error_folder_not_found">This folder could not be found.</string>
+    <string name="error_flashcard_not_found">This flashcard could not be found.</string>
+    <string name="error_storage_failure">A local storage error occurred. Please try again.</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_system_subtitle">Follow device appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_light_subtitle">Warm paper &amp; archival ink</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_dark_subtitle">Nocturnal study desk</string>
+
+    <string name="accent_sage">Botanical</string>
+    <string name="accent_ocean">Aegean</string>
+    <string name="accent_terracotta">Terracotta</string>
+    <string name="accent_amber">Ochre</string>
+    <string name="accent_plum">Plum</string>
+    <string name="accent_slate">Graphite</string>
+    <string name="accent_select_cd">Select %1$s folder accent</string>
+
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_start_studying">Start Studying</string>
+    <string name="onboarding_step_indicator_cd">Step %1$d of %2$d</string>
+
+    <string name="onboarding_welcome_badge">100% Offline • Stored on Device</string>
+    <string name="onboarding_welcome_title">A quiet desk for deep study.</string>
+    <string name="onboarding_welcome_body">Organize subjects, write distraction-free notes, and review active-recall flashcards—entirely offline with zero accounts or cloud tracking.</string>
+    <string name="onboarding_feature_folders_title">Subject-accented folders</string>
+    <string name="onboarding_feature_folders_body">Keep lectures, readings, and exam prep structured in dedicated spaces.</string>
+    <string name="onboarding_feature_notes_title">Editorial note canvas</string>
+    <string name="onboarding_feature_notes_body">Write cleanly with automatic local saving and instant word count.</string>
+    <string name="onboarding_feature_cards_title">Linked study flashcards</string>
+    <string name="onboarding_feature_cards_body">Turn key insights into active-recall decks attached right to each note.</string>
+
+    <string name="onboarding_folders_overline">STEP 2 • YOUR SUBJECTS</string>
+    <string name="onboarding_folders_title">Choose starter folders</string>
+    <string name="onboarding_folders_body">Pick any subjects you want ready on day one, or add your own custom course folder.</string>
+    <string name="onboarding_custom_folder_placeholder">Add custom folder (e.g. Organic Chemistry)</string>
+    <string name="onboarding_custom_folder_add">Add</string>
+
+    <string name="onboarding_appearance_overline">STEP 3 • APPEARANCE</string>
+    <string name="onboarding_appearance_title">Set your reading surface</string>
+    <string name="onboarding_appearance_body">Preview how your workspace looks in warm paper light, nocturnal dark, or synced with Android.</string>
+    <string name="onboarding_preview_card_overline">EDITORIAL PREVIEW</string>
+    <string name="onboarding_preview_card_title">Cellular Respiration Notes</string>
+    <string name="onboarding_preview_card_meta">3 flashcards • Saved locally</string>
+
+    <string name="folders_offline_badge">Offline • On-Device</string>
+    <string name="folders_title">Workspace</string>
+    <string name="folders_settings_cd">Open workspace settings</string>
+    <string name="folders_search_placeholder">Search folders…</string>
+    <string name="folders_quick_access_section">QUICK ACCESS</string>
+    <string name="folders_subjects_section">SUBJECT FOLDERS</string>
+    <string name="folders_new_folder_action">New Folder</string>
+    <string name="folders_empty_title">No subject folders yet</string>
+    <string name="folders_empty_body">Create subject folders to organize your courses, readings, and study decks.</string>
+    <string name="folders_search_empty_title">No matching folders</string>
+    <string name="folders_search_empty_body">Try another folder name or clear the search filter.</string>
+    <string name="folders_quick_note_fab">Quick Note</string>
+    <string name="folders_rename_action">Rename</string>
+    <string name="folders_delete_action">Delete</string>
+
+    <string name="folder_sheet_create_title">New subject folder</string>
+    <string name="folder_sheet_rename_title">Rename folder</string>
+    <string name="folder_sheet_name_label">Folder name</string>
+    <string name="folder_sheet_name_placeholder">e.g. Microeconomics</string>
+    <string name="folder_sheet_accent_label">SUBJECT ACCENT</string>
+
+    <string name="folder_delete_dialog_title">Delete “%1$s”?</string>
+    <string name="folder_delete_dialog_body">This folder will be removed and any notes inside it will be moved safely to Trash.</string>
+
+    <string name="settings_sheet_title">Workspace Settings</string>
+    <string name="settings_appearance_section">APPEARANCE</string>
+    <string name="settings_storage_section">LOCAL STORAGE &amp; PRIVACY</string>
+    <string name="settings_storage_title">100% On-Device SQLite Database</string>
+    <string name="settings_storage_body">Your folders, notes, and flashcards never leave this device. StudyHub operates with zero internet permissions, zero accounts, and zero telemetry.</string>
+
+    <plurals name="note_count_plural">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="flashcard_count_plural">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+
+    <string name="notes_search_placeholder">Search in %1$s…</string>
+    <string name="notes_sort_updated">Sorted: Recent</string>
+    <string name="notes_sort_title">Sorted: Title</string>
+    <string name="notes_sort_toggle_cd">Toggle note sort order</string>
+    <string name="notes_empty_trash_action">Empty Trash</string>
+    <string name="notes_trash_banner">Notes in Trash can be restored to Quick Notes or permanently deleted.</string>
+    <string name="notes_pinned_badge">PINNED</string>
+    <string name="notes_untitled">Untitled note</string>
+    <string name="notes_no_preview">No additional text</string>
+    <string name="notes_action_pin">Pin to top</string>
+    <string name="notes_action_unpin">Unpin</string>
+    <string name="notes_action_move_to_trash">Move to Trash</string>
+    <string name="notes_action_restore">Restore note</string>
+    <string name="notes_action_delete_permanently">Delete permanently</string>
+    <string name="notes_create_fab_cd">Create new note</string>
+    <string name="notes_empty_folder_title">A blank page awaits</string>
+    <string name="notes_empty_folder_body">Capture lecture summaries, reading reflections, or study outlines in this folder.</string>
+    <string name="notes_empty_trash_title">Trash is empty</string>
+    <string name="notes_empty_trash_body">Deleted notes appear here before permanent removal.</string>
+    <string name="notes_empty_search_title">No matching notes</string>
+    <string name="notes_empty_search_body">No notes in this folder matched your search query.</string>
+
+    <string name="notes_delete_permanent_title">Delete note permanently?</string>
+    <string name="notes_delete_permanent_body">This note and its linked flashcards will be permanently erased from your device.</string>
+    <string name="notes_empty_trash_dialog_title">Empty Trash?</string>
+    <string name="notes_empty_trash_dialog_body">All notes in Trash and their flashcards will be permanently deleted. This action cannot be undone.</string>
+
+    <string name="editor_save_status_saving">Saving…</string>
+    <string name="editor_save_status_saved">Saved</string>
+    <string name="editor_save_status_error">Save error</string>
+    <string name="editor_pin_cd">Pin note</string>
+    <string name="editor_unpin_cd">Unpin note</string>
+    <string name="editor_move_folder_cd">Move note to folder</string>
+    <string name="editor_move_trash_cd">Move note to Trash</string>
+    <string name="editor_title_placeholder">Note title</string>
+    <string name="editor_content_placeholder">Begin writing your study notes…</string>
+    <string name="editor_folder_chip_fallback">Select folder</string>
+    <string name="editor_trash_readonly_badge">In Trash</string>
+    <string name="editor_study_cards_pill">Study Cards (%1$d)</string>
+    <string name="editor_add_card_action">+ Add Card</string>
+    <string name="editor_missing_title">Note unavailable</string>
+    <string name="editor_missing_body">This note may have been deleted.</string>
+    <string name="editor_move_sheet_title">Move note to folder</string>
+    <string name="editor_trash_dialog_title">Move note to Trash?</string>
+    <string name="editor_trash_dialog_body">You can restore this note later from Trash.</string>
+
+    <string name="flashcards_title_fallback">Flashcards</string>
+    <string name="flashcards_deck_subtitle">Study Deck</string>
+    <string name="flashcards_mode_study">Study</string>
+    <string name="flashcards_mode_manage">Manage</string>
+    <string name="flashcards_progress_format">%1$d / %2$d</string>
+    <string name="flashcards_progress_label">CARD PROGRESS</string>
+    <string name="flashcards_face_question">QUESTION</string>
+    <string name="flashcards_face_answer">ANSWER</string>
+    <string name="flashcards_tap_to_flip_question">Tap card to reveal answer</string>
+    <string name="flashcards_tap_to_flip_answer">Tap card to view question</string>
+    <string name="flashcards_card_flip_cd">Flashcard %1$d of %2$d. %3$s</string>
+    <string name="flashcards_previous">Previous</string>
+    <string name="flashcards_next">Next</string>
+    <string name="flashcards_flip">Flip</string>
+    <string name="flashcards_empty_title">No study cards yet</string>
+    <string name="flashcards_empty_body">Create active-recall flashcards from this note to test your understanding offline.</string>
+    <string name="flashcards_create_first_action">Create Flashcard</string>
+    <string name="flashcards_add_card_action">New Card</string>
+    <string name="flashcards_edit_card_cd">Edit flashcard</string>
+    <string name="flashcards_delete_card_cd">Delete flashcard</string>
+    <string name="flashcards_sheet_create_title">Add flashcard</string>
+    <string name="flashcards_sheet_edit_title">Edit flashcard</string>
+    <string name="flashcards_prompt_label">Question (Front)</string>
+    <string name="flashcards_prompt_placeholder">What concept or question are you testing?</string>
+    <string name="flashcards_answer_label">Answer (Back)</string>
+    <string name="flashcards_answer_placeholder">Write a clear, concise answer…</string>
+    <string name="flashcards_delete_dialog_title">Delete flashcard?</string>
+    <string name="flashcards_delete_dialog_body">This card will be permanently removed from this note\'s study deck.</string>
 </resources>

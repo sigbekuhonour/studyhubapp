@@ -20,9 +20,18 @@ import com.honoursigbeku.studyhubapp.domain.common.IdGenerator
 import com.honoursigbeku.studyhubapp.domain.common.SystemClockProvider
 import com.honoursigbeku.studyhubapp.domain.common.UuidIdGenerator
 import com.honoursigbeku.studyhubapp.domain.flashcard.FlashcardRepository
+import com.honoursigbeku.studyhubapp.domain.library.FolderId
 import com.honoursigbeku.studyhubapp.domain.library.FolderRepository
+import com.honoursigbeku.studyhubapp.domain.note.NoteId
 import com.honoursigbeku.studyhubapp.domain.note.NoteRepository
 import com.honoursigbeku.studyhubapp.domain.workspace.WorkspaceRepository
+import com.honoursigbeku.studyhubapp.presentation.app.AppEntryViewModel
+import com.honoursigbeku.studyhubapp.presentation.flashcards.FlashcardsViewModel
+import com.honoursigbeku.studyhubapp.presentation.folders.FoldersViewModel
+import com.honoursigbeku.studyhubapp.presentation.notes.NoteEditorViewModel
+import com.honoursigbeku.studyhubapp.presentation.notes.NoteListViewModel
+import com.honoursigbeku.studyhubapp.presentation.onboarding.OnboardingViewModel
+import com.honoursigbeku.studyhubapp.presentation.onboarding.StarterFolderNames
 import kotlinx.coroutines.flow.first
 
 open class AppContainer internal constructor(
@@ -34,6 +43,12 @@ open class AppContainer internal constructor(
     val idGenerator: IdGenerator = UuidIdGenerator(),
     val clockProvider: ClockProvider = SystemClockProvider(),
 ) {
+    constructor(database: StudyHubDatabase) : this(
+        database = database,
+        idGenerator = UuidIdGenerator(),
+        clockProvider = SystemClockProvider(),
+    )
+
     constructor(
         database: StudyHubDatabase,
         idGenerator: IdGenerator = UuidIdGenerator(),
@@ -46,6 +61,12 @@ open class AppContainer internal constructor(
         closeAction = database::close,
         idGenerator = idGenerator,
         clockProvider = clockProvider,
+    )
+
+    constructor(databaseFactory: DatabaseFactory) : this(
+        databaseFactory = databaseFactory,
+        idGenerator = UuidIdGenerator(),
+        clockProvider = SystemClockProvider(),
     )
 
     constructor(
@@ -87,6 +108,44 @@ open class AppContainer internal constructor(
         noteRepository = noteRepository,
         idGenerator = idGenerator,
         clockProvider = clockProvider,
+    )
+
+    fun createAppEntryViewModel(): AppEntryViewModel = AppEntryViewModel(
+        workspaceRepository = workspaceRepository,
+    )
+
+    fun createOnboardingViewModel(): OnboardingViewModel = OnboardingViewModel(
+        completeOnboardingUseCase = workspaceUseCases.completeOnboarding,
+        starterFolderNames = StarterFolderNames.defaults,
+    )
+
+    fun createFoldersViewModel(): FoldersViewModel = FoldersViewModel(
+        folderRepository = folderRepository,
+        workspaceRepository = workspaceRepository,
+        libraryUseCases = libraryUseCases,
+    )
+
+    fun createNoteListViewModel(folderId: FolderId): NoteListViewModel = NoteListViewModel(
+        folderId = folderId,
+        folderRepository = folderRepository,
+        noteRepository = noteRepository,
+        noteUseCases = noteUseCases,
+    )
+
+    fun createNoteEditorViewModel(noteId: NoteId): NoteEditorViewModel = NoteEditorViewModel(
+        noteId = noteId,
+        noteRepository = noteRepository,
+        folderRepository = folderRepository,
+        flashcardRepository = flashcardRepository,
+        noteUseCases = noteUseCases,
+        flashcardUseCases = flashcardUseCases,
+    )
+
+    fun createFlashcardsViewModel(noteId: NoteId): FlashcardsViewModel = FlashcardsViewModel(
+        noteId = noteId,
+        noteRepository = noteRepository,
+        flashcardRepository = flashcardRepository,
+        flashcardUseCases = flashcardUseCases,
     )
 
     suspend fun verifyBootstrapStatus(): String {
