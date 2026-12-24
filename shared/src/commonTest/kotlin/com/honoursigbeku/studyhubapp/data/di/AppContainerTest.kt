@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 class AppContainerTest {
 
     @Test
-    fun appContainerWiresRepositoriesAndAllUseCasesEndToEnd() = runTest {
+    fun appContainerWiresRepositoriesAndDomainScopedUseCaseContainersEndToEnd() = runTest {
         val store = InMemoryDaoStore()
         var closed = false
         val container = AppContainer(
@@ -31,50 +31,50 @@ class AppContainerTest {
 
         assertTrue(container.verifyBootstrapStatus().contains("onboarding=pending"))
 
-        container.completeOnboardingUseCase(
+        container.workspaceUseCases.completeOnboarding(
             starterFolderNames = listOf("Biology"),
             themePreference = ThemePreference.DARK,
         ).assertSuccess()
 
         assertTrue(container.verifyBootstrapStatus().contains("onboarding=onboarded"))
 
-        val physicsFolder = container.createFolderUseCase("Physics", accentKey = "ocean").assertSuccess()
-        val renamedPhysics = container.renameFolderUseCase(physicsFolder.id, "Astrophysics").assertSuccess()
+        val physicsFolder = container.libraryUseCases.createFolder("Physics", accentKey = "ocean").assertSuccess()
+        val renamedPhysics = container.libraryUseCases.renameFolder(physicsFolder.id, "Astrophysics").assertSuccess()
         assertEquals("Astrophysics", renamedPhysics.name.value)
 
-        val note = container.createNoteUseCase(
+        val note = container.noteUseCases.createNote(
             folderId = renamedPhysics.id,
             title = "Stars",
             content = "Main sequence",
         ).assertSuccess()
-        val updatedNote = container.saveNoteUseCase(note.id, "Stars & Galaxies", "Nuclear fusion").assertSuccess()
-        val pinnedNote = container.togglePinNoteUseCase(updatedNote.id).assertSuccess()
+        val updatedNote = container.noteUseCases.saveNote(note.id, "Stars & Galaxies", "Nuclear fusion").assertSuccess()
+        val pinnedNote = container.noteUseCases.togglePinNote(updatedNote.id).assertSuccess()
         assertTrue(pinnedNote.isPinned)
 
-        val card = container.createFlashcardUseCase(note.id, "What powers stars?", "Fusion").assertSuccess()
-        val updatedCard = container.updateFlashcardUseCase(card.id, "Core star process?", "Hydrogen fusion").assertSuccess()
+        val card = container.flashcardUseCases.createFlashcard(note.id, "What powers stars?", "Fusion").assertSuccess()
+        val updatedCard = container.flashcardUseCases.updateFlashcard(card.id, "Core star process?", "Hydrogen fusion").assertSuccess()
         assertEquals("Hydrogen fusion", updatedCard.answer.value)
 
-        container.deleteFolderUseCase(renamedPhysics.id).assertSuccess()
-        val restoredToQuickNotes = container.restoreNoteUseCase(note.id).assertSuccess()
+        container.libraryUseCases.deleteFolder(renamedPhysics.id).assertSuccess()
+        val restoredToQuickNotes = container.noteUseCases.restoreNote(note.id).assertSuccess()
         assertEquals(SystemFolderIds.quickNotesFolderId, restoredToQuickNotes.folderId)
         assertEquals(1, container.flashcardRepository.observeFlashcardCount(note.id).first())
 
         val biologyFolder = container.folderRepository.observeFolderSummaries().first()
             .first { it.folder.name.value == "Biology" }
             .folder
-        val movedNote = container.moveNoteToFolderUseCase(note.id, biologyFolder.id).assertSuccess()
+        val movedNote = container.noteUseCases.moveNoteToFolder(note.id, biologyFolder.id).assertSuccess()
         assertEquals(biologyFolder.id, movedNote.folderId)
 
-        container.deleteFlashcardUseCase(updatedCard.id).assertSuccess()
+        container.flashcardUseCases.deleteFlashcard(updatedCard.id).assertSuccess()
         assertEquals(0, container.flashcardRepository.observeFlashcardCount(note.id).first())
 
-        container.moveNoteToTrashUseCase(note.id).assertSuccess()
-        container.deleteNotePermanentlyUseCase(note.id).assertSuccess()
+        container.noteUseCases.moveNoteToTrash(note.id).assertSuccess()
+        container.noteUseCases.deleteNotePermanently(note.id).assertSuccess()
 
-        val secondNote = container.createNoteUseCase(title = "Temp", content = "Trash me").assertSuccess()
-        container.moveNoteToTrashUseCase(secondNote.id).assertSuccess()
-        container.emptyTrashUseCase().assertSuccess()
+        val secondNote = container.noteUseCases.createNote(title = "Temp", content = "Trash me").assertSuccess()
+        container.noteUseCases.moveNoteToTrash(secondNote.id).assertSuccess()
+        container.noteUseCases.emptyTrash().assertSuccess()
         assertEquals(emptyList(), container.noteRepository.observeTrashNotes().first())
 
         container.close()
