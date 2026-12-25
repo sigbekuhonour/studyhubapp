@@ -56,8 +56,8 @@ struct ContentView: View {
     private func runDatabaseSmokeTest() async {
         state = .loading
         do {
-            let helper = StudyHubSmokeTestHelper()
-            let result = try await helper.runSmokeTest()
+            let helper = IosBootstrapHelper()
+            let result = try await helper.verifyWorkspaceBootstrap()
             state = .succeeded(result)
         } catch {
             state = .failed(error.localizedDescription)

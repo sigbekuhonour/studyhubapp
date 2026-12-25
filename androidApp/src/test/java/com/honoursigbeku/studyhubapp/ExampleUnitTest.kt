@@ -1,16 +1,13 @@
 package com.honoursigbeku.studyhubapp
 
+import com.honoursigbeku.studyhubapp.domain.common.DomainError
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 class ExampleUnitTest {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun storageErrorPreservesMessage() {
+        val error = DomainError.StorageError("disk full")
+        assertEquals("disk full", error.message)
     }
 }
