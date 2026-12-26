@@ -8,23 +8,105 @@
 
 /* Begin PBXBuildFile section */
 		A10000040000000000000001 /* StudyHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000002 /* StudyHubApp.swift */; };
-		A10000040000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000003 /* ContentView.swift */; };
 		A10000040000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000004 /* Assets.xcassets */; };
 		A10000040000000000000004 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000005 /* Localizable.xcstrings */; };
 		A10000040000000000000005 /* SplashDimensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000006 /* SplashDimensions.swift */; };
 		A10000040000000000000006 /* FlippingFolioMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000007 /* FlippingFolioMark.swift */; };
 		A10000040000000000000007 /* SplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000008 /* SplashScreen.swift */; };
+		A10000040000000000000101 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000101 /* Color.swift */; };
+		A10000040000000000000102 /* FolderAccentPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000102 /* FolderAccentPalette.swift */; };
+		A10000040000000000000103 /* Dimensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000103 /* Dimensions.swift */; };
+		A10000040000000000000104 /* Type.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000104 /* Type.swift */; };
+		A10000040000000000000105 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000105 /* Theme.swift */; };
+		A10000040000000000000106 /* DomainErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000106 /* DomainErrorMapper.swift */; };
+		A10000040000000000000107 /* TimestampFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000107 /* TimestampFormatter.swift */; };
+		A10000040000000000000108 /* FolderDisplayName.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000108 /* FolderDisplayName.swift */; };
+		A10000040000000000000109 /* ViewModelLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000109 /* ViewModelLifecycle.swift */; };
+		A10000040000000000000110 /* EntityIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000110 /* EntityIdentifier.swift */; };
+		A10000040000000000000111 /* SharedAppHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000111 /* SharedAppHost.swift */; };
+		A10000040000000000000112 /* AppEntryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000112 /* AppEntryStore.swift */; };
+		A10000040000000000000113 /* OnboardingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000113 /* OnboardingStore.swift */; };
+		A10000040000000000000114 /* FoldersStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000114 /* FoldersStore.swift */; };
+		A10000040000000000000115 /* NoteListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000115 /* NoteListStore.swift */; };
+		A10000040000000000000116 /* NoteEditorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000116 /* NoteEditorStore.swift */; };
+		A10000040000000000000117 /* IdentifiedItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000117 /* IdentifiedItems.swift */; };
+		A10000040000000000000118 /* StoreScopedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000118 /* StoreScopedView.swift */; };
+		A10000040000000000000119 /* StatusDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000119 /* StatusDot.swift */; };
+		A10000040000000000000120 /* EditorialPillBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000120 /* EditorialPillBadge.swift */; };
+		A10000040000000000000121 /* OfflineBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000121 /* OfflineBadge.swift */; };
+		A10000040000000000000122 /* ErrorBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000122 /* ErrorBanner.swift */; };
+		A10000040000000000000123 /* EmptyStateCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000123 /* EmptyStateCard.swift */; };
+		A10000040000000000000124 /* FolderFormSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000124 /* FolderFormSheet.swift */; };
+		A10000040000000000000125 /* FlashcardFormSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000125 /* FlashcardFormSheet.swift */; };
+		A10000040000000000000126 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000126 /* SettingsSheet.swift */; };
+		A10000040000000000000127 /* SelectableChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000127 /* SelectableChip.swift */; };
+		A10000040000000000000128 /* FolderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000128 /* FolderRow.swift */; };
+		A10000040000000000000129 /* QuickAccessCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000129 /* QuickAccessCard.swift */; };
+		A10000040000000000000130 /* NoteRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000130 /* NoteRow.swift */; };
+		A10000040000000000000131 /* AppearancePreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000131 /* AppearancePreviewCard.swift */; };
+		A10000040000000000000132 /* MoveToFolderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000132 /* MoveToFolderSheet.swift */; };
+		A10000040000000000000133 /* ErrorBannerInset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000133 /* ErrorBannerInset.swift */; };
+		A10000040000000000000134 /* NavigationDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000134 /* NavigationDestination.swift */; };
+		A10000040000000000000135 /* OnboardingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000135 /* OnboardingScreen.swift */; };
+		A10000040000000000000136 /* FoldersScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000136 /* FoldersScreen.swift */; };
+		A10000040000000000000137 /* NoteListScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000137 /* NoteListScreen.swift */; };
+		A10000040000000000000138 /* NoteEditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000138 /* NoteEditorScreen.swift */; };
+		A10000040000000000000139 /* DestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000139 /* DestinationView.swift */; };
+		A10000040000000000000140 /* FlashcardsPlaceholderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000140 /* FlashcardsPlaceholderScreen.swift */; };
+		A10000040000000000000141 /* ReadyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000141 /* ReadyScreen.swift */; };
+		A10000040000000000000142 /* RootScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000142 /* RootScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000030000000000000001 /* StudyHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StudyHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000030000000000000002 /* StudyHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyHubApp.swift; sourceTree = "<group>"; };
-		A10000030000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000030000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10000030000000000000005 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		A10000030000000000000006 /* SplashDimensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/SplashDimensions.swift; sourceTree = "<group>"; };
-		A10000030000000000000007 /* FlippingFolioMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components/FlippingFolioMark.swift; sourceTree = "<group>"; };
-		A10000030000000000000008 /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/SplashScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000006 /* SplashDimensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashDimensions.swift; sourceTree = "<group>"; };
+		A10000030000000000000007 /* FlippingFolioMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlippingFolioMark.swift; sourceTree = "<group>"; };
+		A10000030000000000000008 /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000101 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
+		A10000030000000000000102 /* FolderAccentPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderAccentPalette.swift; sourceTree = "<group>"; };
+		A10000030000000000000103 /* Dimensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dimensions.swift; sourceTree = "<group>"; };
+		A10000030000000000000104 /* Type.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Type.swift; sourceTree = "<group>"; };
+		A10000030000000000000105 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A10000030000000000000106 /* DomainErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainErrorMapper.swift; sourceTree = "<group>"; };
+		A10000030000000000000107 /* TimestampFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimestampFormatter.swift; sourceTree = "<group>"; };
+		A10000030000000000000108 /* FolderDisplayName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderDisplayName.swift; sourceTree = "<group>"; };
+		A10000030000000000000109 /* ViewModelLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelLifecycle.swift; sourceTree = "<group>"; };
+		A10000030000000000000110 /* EntityIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityIdentifier.swift; sourceTree = "<group>"; };
+		A10000030000000000000111 /* SharedAppHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedAppHost.swift; sourceTree = "<group>"; };
+		A10000030000000000000112 /* AppEntryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEntryStore.swift; sourceTree = "<group>"; };
+		A10000030000000000000113 /* OnboardingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStore.swift; sourceTree = "<group>"; };
+		A10000030000000000000114 /* FoldersStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersStore.swift; sourceTree = "<group>"; };
+		A10000030000000000000115 /* NoteListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListStore.swift; sourceTree = "<group>"; };
+		A10000030000000000000116 /* NoteEditorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEditorStore.swift; sourceTree = "<group>"; };
+		A10000030000000000000117 /* IdentifiedItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentifiedItems.swift; sourceTree = "<group>"; };
+		A10000030000000000000118 /* StoreScopedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScopedView.swift; sourceTree = "<group>"; };
+		A10000030000000000000119 /* StatusDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusDot.swift; sourceTree = "<group>"; };
+		A10000030000000000000120 /* EditorialPillBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialPillBadge.swift; sourceTree = "<group>"; };
+		A10000030000000000000121 /* OfflineBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineBadge.swift; sourceTree = "<group>"; };
+		A10000030000000000000122 /* ErrorBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorBanner.swift; sourceTree = "<group>"; };
+		A10000030000000000000123 /* EmptyStateCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateCard.swift; sourceTree = "<group>"; };
+		A10000030000000000000124 /* FolderFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderFormSheet.swift; sourceTree = "<group>"; };
+		A10000030000000000000125 /* FlashcardFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardFormSheet.swift; sourceTree = "<group>"; };
+		A10000030000000000000126 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		A10000030000000000000127 /* SelectableChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableChip.swift; sourceTree = "<group>"; };
+		A10000030000000000000128 /* FolderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderRow.swift; sourceTree = "<group>"; };
+		A10000030000000000000129 /* QuickAccessCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAccessCard.swift; sourceTree = "<group>"; };
+		A10000030000000000000130 /* NoteRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRow.swift; sourceTree = "<group>"; };
+		A10000030000000000000131 /* AppearancePreviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearancePreviewCard.swift; sourceTree = "<group>"; };
+		A10000030000000000000132 /* MoveToFolderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveToFolderSheet.swift; sourceTree = "<group>"; };
+		A10000030000000000000133 /* ErrorBannerInset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorBannerInset.swift; sourceTree = "<group>"; };
+		A10000030000000000000134 /* NavigationDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationDestination.swift; sourceTree = "<group>"; };
+		A10000030000000000000135 /* OnboardingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000136 /* FoldersScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000137 /* NoteListScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000138 /* NoteEditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEditorScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000139 /* DestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationView.swift; sourceTree = "<group>"; };
+		A10000030000000000000140 /* FlashcardsPlaceholderScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardsPlaceholderScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000141 /* ReadyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadyScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000142 /* RootScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,10 +132,9 @@
 			isa = PBXGroup;
 			children = (
 				A10000030000000000000002 /* StudyHubApp.swift */,
-				A10000030000000000000003 /* ContentView.swift */,
-				A10000030000000000000006 /* SplashDimensions.swift */,
-				A10000030000000000000007 /* FlippingFolioMark.swift */,
-				A10000030000000000000008 /* SplashScreen.swift */,
+				A10000020000000000000011 /* Bridge */,
+				A10000020000000000000016 /* Navigation */,
+				A10000020000000000000017 /* UI */,
 				A10000030000000000000004 /* Assets.xcassets */,
 				A10000030000000000000005 /* Localizable.xcstrings */,
 			);
@@ -66,6 +147,184 @@
 				A10000030000000000000001 /* StudyHub.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000011 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000112 /* AppEntryStore.swift */,
+				A10000030000000000000110 /* EntityIdentifier.swift */,
+				A10000030000000000000114 /* FoldersStore.swift */,
+				A10000030000000000000117 /* IdentifiedItems.swift */,
+				A10000030000000000000116 /* NoteEditorStore.swift */,
+				A10000030000000000000115 /* NoteListStore.swift */,
+				A10000030000000000000113 /* OnboardingStore.swift */,
+				A10000030000000000000111 /* SharedAppHost.swift */,
+				A10000030000000000000118 /* StoreScopedView.swift */,
+				A10000030000000000000109 /* ViewModelLifecycle.swift */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000012 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000021 /* Badge */,
+				A10000020000000000000022 /* Feedback */,
+				A10000020000000000000023 /* Input */,
+				A10000020000000000000024 /* Sheet */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000013 /* Screen */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000031 /* Flashcards */,
+				A10000020000000000000032 /* Folders */,
+				A10000020000000000000033 /* Notes */,
+				A10000020000000000000034 /* Onboarding */,
+				A10000020000000000000035 /* Splash */,
+			);
+			path = Screen;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000014 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000101 /* Color.swift */,
+				A10000030000000000000103 /* Dimensions.swift */,
+				A10000030000000000000102 /* FolderAccentPalette.swift */,
+				A10000030000000000000006 /* SplashDimensions.swift */,
+				A10000030000000000000105 /* Theme.swift */,
+				A10000030000000000000104 /* Type.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000016 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000139 /* DestinationView.swift */,
+				A10000030000000000000134 /* NavigationDestination.swift */,
+				A10000030000000000000141 /* ReadyScreen.swift */,
+				A10000030000000000000142 /* RootScreen.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000017 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000012 /* Components */,
+				A10000020000000000000018 /* Formatter */,
+				A10000020000000000000019 /* Mapper */,
+				A10000020000000000000013 /* Screen */,
+				A10000020000000000000014 /* Theme */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000018 /* Formatter */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000108 /* FolderDisplayName.swift */,
+				A10000030000000000000107 /* TimestampFormatter.swift */,
+			);
+			path = Formatter;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000019 /* Mapper */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000106 /* DomainErrorMapper.swift */,
+			);
+			path = Mapper;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000021 /* Badge */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000120 /* EditorialPillBadge.swift */,
+				A10000030000000000000007 /* FlippingFolioMark.swift */,
+				A10000030000000000000121 /* OfflineBadge.swift */,
+				A10000030000000000000119 /* StatusDot.swift */,
+			);
+			path = Badge;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000022 /* Feedback */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000123 /* EmptyStateCard.swift */,
+				A10000030000000000000122 /* ErrorBanner.swift */,
+				A10000030000000000000133 /* ErrorBannerInset.swift */,
+			);
+			path = Feedback;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000023 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000127 /* SelectableChip.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000024 /* Sheet */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000125 /* FlashcardFormSheet.swift */,
+				A10000030000000000000124 /* FolderFormSheet.swift */,
+				A10000030000000000000132 /* MoveToFolderSheet.swift */,
+				A10000030000000000000126 /* SettingsSheet.swift */,
+			);
+			path = Sheet;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000031 /* Flashcards */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000140 /* FlashcardsPlaceholderScreen.swift */,
+			);
+			path = Flashcards;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000032 /* Folders */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000128 /* FolderRow.swift */,
+				A10000030000000000000136 /* FoldersScreen.swift */,
+				A10000030000000000000129 /* QuickAccessCard.swift */,
+			);
+			path = Folders;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000033 /* Notes */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000138 /* NoteEditorScreen.swift */,
+				A10000030000000000000137 /* NoteListScreen.swift */,
+				A10000030000000000000130 /* NoteRow.swift */,
+			);
+			path = Notes;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000034 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000131 /* AppearancePreviewCard.swift */,
+				A10000030000000000000135 /* OnboardingScreen.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		A10000020000000000000035 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000008 /* SplashScreen.swift */,
+			);
+			path = Splash;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -162,7 +421,48 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000040000000000000001 /* StudyHubApp.swift in Sources */,
-				A10000040000000000000002 /* ContentView.swift in Sources */,
+				A10000040000000000000101 /* Color.swift in Sources */,
+				A10000040000000000000102 /* FolderAccentPalette.swift in Sources */,
+				A10000040000000000000103 /* Dimensions.swift in Sources */,
+				A10000040000000000000104 /* Type.swift in Sources */,
+				A10000040000000000000105 /* Theme.swift in Sources */,
+				A10000040000000000000106 /* DomainErrorMapper.swift in Sources */,
+				A10000040000000000000107 /* TimestampFormatter.swift in Sources */,
+				A10000040000000000000108 /* FolderDisplayName.swift in Sources */,
+				A10000040000000000000109 /* ViewModelLifecycle.swift in Sources */,
+				A10000040000000000000110 /* EntityIdentifier.swift in Sources */,
+				A10000040000000000000111 /* SharedAppHost.swift in Sources */,
+				A10000040000000000000112 /* AppEntryStore.swift in Sources */,
+				A10000040000000000000113 /* OnboardingStore.swift in Sources */,
+				A10000040000000000000114 /* FoldersStore.swift in Sources */,
+				A10000040000000000000115 /* NoteListStore.swift in Sources */,
+				A10000040000000000000116 /* NoteEditorStore.swift in Sources */,
+				A10000040000000000000117 /* IdentifiedItems.swift in Sources */,
+				A10000040000000000000118 /* StoreScopedView.swift in Sources */,
+				A10000040000000000000119 /* StatusDot.swift in Sources */,
+				A10000040000000000000120 /* EditorialPillBadge.swift in Sources */,
+				A10000040000000000000121 /* OfflineBadge.swift in Sources */,
+				A10000040000000000000122 /* ErrorBanner.swift in Sources */,
+				A10000040000000000000123 /* EmptyStateCard.swift in Sources */,
+				A10000040000000000000124 /* FolderFormSheet.swift in Sources */,
+				A10000040000000000000125 /* FlashcardFormSheet.swift in Sources */,
+				A10000040000000000000126 /* SettingsSheet.swift in Sources */,
+				A10000040000000000000127 /* SelectableChip.swift in Sources */,
+				A10000040000000000000128 /* FolderRow.swift in Sources */,
+				A10000040000000000000129 /* QuickAccessCard.swift in Sources */,
+				A10000040000000000000130 /* NoteRow.swift in Sources */,
+				A10000040000000000000131 /* AppearancePreviewCard.swift in Sources */,
+				A10000040000000000000132 /* MoveToFolderSheet.swift in Sources */,
+				A10000040000000000000133 /* ErrorBannerInset.swift in Sources */,
+				A10000040000000000000134 /* NavigationDestination.swift in Sources */,
+				A10000040000000000000135 /* OnboardingScreen.swift in Sources */,
+				A10000040000000000000136 /* FoldersScreen.swift in Sources */,
+				A10000040000000000000137 /* NoteListScreen.swift in Sources */,
+				A10000040000000000000138 /* NoteEditorScreen.swift in Sources */,
+				A10000040000000000000139 /* DestinationView.swift in Sources */,
+				A10000040000000000000140 /* FlashcardsPlaceholderScreen.swift in Sources */,
+				A10000040000000000000141 /* ReadyScreen.swift in Sources */,
+				A10000040000000000000142 /* RootScreen.swift in Sources */,
 				A10000040000000000000005 /* SplashDimensions.swift in Sources */,
 				A10000040000000000000006 /* FlippingFolioMark.swift in Sources */,
 				A10000040000000000000007 /* SplashScreen.swift in Sources */,
@@ -298,6 +598,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 255A9VWC59;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -306,10 +607,12 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = StudyHub;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_BackgroundColor = SplashBackground;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -338,6 +641,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 255A9VWC59;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -346,10 +650,12 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = StudyHub;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_BackgroundColor = SplashBackground;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

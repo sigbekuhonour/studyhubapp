@@ -1,0 +1,206 @@
+import Shared
+import SwiftUI
+
+struct NoteEditorScreen: View {
+    let store: NoteEditorStore
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var draftTitle = ""
+    @State private var draftContent = ""
+    @State private var hasLoadedDraft = false
+    @State private var isPresentingMoveSheet = false
+    @State private var isPresentingFlashcardSheet = false
+    @State private var isAwaitingFlashcardSubmission = false
+    @State private var isConfirmingMoveToTrash = false
+
+    var body: some View {
+        editorContent
+            .background(EditorialColors.background.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbarContent }
+            .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
+            .errorBanner(message: errorMessage, onDismiss: store.dismissError)
+            .sheet(isPresented: $isPresentingMoveSheet) { moveSheet }
+            .sheet(isPresented: $isPresentingFlashcardSheet) { flashcardSheet }
+            .confirmationDialog("editor_trash_title", isPresented: $isConfirmingMoveToTrash, titleVisibility: .visible) {
+                Button("note_move_to_trash", role: .destructive, action: store.moveToTrash)
+                Button("action_cancel", role: .cancel) {}
+            } message: {
+                Text("editor_trash_message")
+            }
+            .onAppear(perform: loadDraftIfNeeded)
+            .onChange(of: store.uiState.isLoading) { loadDraftIfNeeded() }
+            .onChange(of: store.uiState.flashcardCount) {
+                if isAwaitingFlashcardSubmission { closeFlashcardSheet() }
+            }
+            .onChange(of: errorMessage) { _, updatedMessage in
+                if updatedMessage != nil { isAwaitingFlashcardSubmission = false }
+            }
+            .onChange(of: draftTitle) { _, updatedTitle in store.updateTitle(updatedTitle) }
+            .onChange(of: draftContent) { _, updatedContent in store.updateContent(updatedContent) }
+            .onChange(of: store.uiState.shouldCloseEditor) { _, shouldClose in
+                if shouldClose { dismiss() }
+            }
+            .onChange(of: scenePhase) { _, updatedPhase in
+                if updatedPhase == .background { store.flushPendingSave() }
+            }
+            .onDisappear(perform: store.flushPendingSave)
+    }
+
+    private var errorMessage: String? {
+        store.uiState.error.map(DomainErrorMapper.message(for:))
+    }
+
+    private var noteIdentifier: EntityIdentifier {
+        EntityIdentifier(rawValue: store.uiState.noteId)
+    }
+
+    private var currentFolderIdentifier: EntityIdentifier? {
+        store.uiState.folderId.map { EntityIdentifier(rawValue: $0) }
+    }
+
+    private func loadDraftIfNeeded() {
+        let uiState = store.uiState
+        guard hasLoadedDraft == false, uiState.isLoading == false, uiState.isNoteMissing == false else { return }
+        hasLoadedDraft = true
+        draftTitle = uiState.title
+        draftContent = uiState.content
+    }
+
+    @ViewBuilder
+    private var editorContent: some View {
+        if store.uiState.isNoteMissing {
+            EmptyStateCard(
+                systemImageName: "doc.questionmark",
+                title: String(localized: "editor_missing_title"),
+                message: String(localized: "editor_missing_message")
+            )
+        } else {
+            ScrollView {
+                VStack(alignment: .leading, spacing: EditorialDimensions.spacingRegular) {
+                    TextField("editor_title_placeholder", text: $draftTitle, axis: .vertical)
+                        .font(EditorialTypography.editorTitle)
+                        .foregroundStyle(EditorialColors.onBackground)
+                        .accessibilityLabel("editor_title_accessibility")
+                    TextField("editor_body_placeholder", text: $draftContent, axis: .vertical)
+                        .font(EditorialTypography.editorBody)
+                        .foregroundStyle(EditorialColors.onBackground)
+                        .lineLimit(EditorialDimensions.editorBodyMinimumLineCount...)
+                        .accessibilityLabel("editor_body_accessibility")
+                }
+                .padding(.horizontal, EditorialDimensions.screenHorizontalPadding)
+                .padding(.top, EditorialDimensions.spacingRegular)
+            }
+            .scrollDismissesKeyboard(.interactively)
+        }
+    }
+
+    @ViewBuilder
+    private var saveStatusPill: some View {
+        switch store.uiState.saveStatus {
+        case .idle:
+            EmptyView()
+        case .saving:
+            EditorialPillBadge(
+                title: "save_status_saving",
+                containerColor: EditorialColors.savingBadgeContainer,
+                contentColor: EditorialColors.onSavingBadge
+            )
+        case .saved:
+            EditorialPillBadge(
+                title: "save_status_saved",
+                containerColor: EditorialColors.savedBadgeContainer,
+                contentColor: EditorialColors.onSavedBadge
+            )
+        case .error:
+            EditorialPillBadge(
+                title: "save_status_error",
+                containerColor: EditorialColors.errorContainer,
+                contentColor: EditorialColors.onErrorContainer
+            )
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .principal) {
+            saveStatusPill
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button(action: store.togglePin) {
+                Image(systemName: store.uiState.isPinned ? "pin.fill" : "pin")
+            }
+            .accessibilityLabel(pinAccessibilityLabel)
+            Menu {
+                Button("editor_move_to_folder", systemImage: "folder") { isPresentingMoveSheet = true }
+                if store.uiState.isInTrash == false {
+                    Button("note_move_to_trash", systemImage: "trash", role: .destructive) {
+                        isConfirmingMoveToTrash = true
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle")
+            }
+            .accessibilityLabel("editor_more_accessibility")
+        }
+    }
+
+    private var pinAccessibilityLabel: LocalizedStringKey {
+        store.uiState.isPinned ? "note_unpin" : "note_pin"
+    }
+
+    private var bottomBar: some View {
+        HStack(spacing: EditorialDimensions.spacingRegular) {
+            Text("editor_word_count \(Int(store.uiState.wordCount))")
+                .font(EditorialTypography.caption)
+                .foregroundStyle(EditorialColors.onSurfaceVariant)
+            Spacer()
+            NavigationLink(value: NavigationDestination.flashcards(noteId: noteIdentifier)) {
+                Label("editor_study_cards \(Int(store.uiState.flashcardCount))", systemImage: "rectangle.stack")
+                    .font(EditorialTypography.button)
+            }
+            Button {
+                isPresentingFlashcardSheet = true
+            } label: {
+                Label("editor_add_card", systemImage: "plus")
+                    .font(EditorialTypography.button)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(EditorialColors.primary)
+        }
+        .padding(.horizontal, EditorialDimensions.screenHorizontalPadding)
+        .padding(.vertical, EditorialDimensions.editorBottomBarPadding)
+        .background(.bar)
+    }
+
+    private var moveSheet: some View {
+        MoveToFolderSheet(
+            folders: store.uiState.availableFolders,
+            currentFolderId: currentFolderIdentifier,
+            onSelect: { targetFolderId in
+                store.moveToFolder(targetFolderId)
+                isPresentingMoveSheet = false
+            },
+            onCancel: { isPresentingMoveSheet = false }
+        )
+    }
+
+    private func closeFlashcardSheet() {
+        isAwaitingFlashcardSubmission = false
+        isPresentingFlashcardSheet = false
+    }
+
+    private var flashcardSheet: some View {
+        FlashcardFormSheet(
+            errorMessage: errorMessage,
+            onDismissError: store.dismissError,
+            onSave: { prompt, answer in
+                store.dismissError()
+                isAwaitingFlashcardSubmission = true
+                store.quickAddFlashcard(prompt: prompt, answer: answer)
+            },
+            onCancel: closeFlashcardSheet
+        )
+    }
+}

@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -84,10 +85,17 @@ class NoteListViewModel(
     }
 
     fun createNote() {
+        val wasCreatingNote = mutableUiState.getAndUpdate { it.copy(isCreatingNote = true) }.isCreatingNote
+        if (wasCreatingNote) return
         viewModelScope.launchDomainOperation(
             operation = { noteUseCases.createNote(folderId = folderId, title = "", content = "") },
-            onFailure = ::showError,
-            onSuccess = { note -> mutableUiState.update { it.copy(pendingNavigationNoteId = note.id) } },
+            onFailure = { error ->
+                mutableUiState.update { it.copy(isCreatingNote = false) }
+                showError(error)
+            },
+            onSuccess = { note ->
+                mutableUiState.update { it.copy(isCreatingNote = false, pendingNavigationNoteId = note.id) }
+            },
         )
     }
 

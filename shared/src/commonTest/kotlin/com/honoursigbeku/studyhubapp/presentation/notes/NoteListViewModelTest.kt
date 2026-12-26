@@ -184,6 +184,25 @@ class NoteListViewModelTest : MainDispatcherTest() {
     }
 
     @Test
+    fun duplicateCreateNoteCallsCreateOnlyOneNote() = runTest(testDispatcher) {
+        val viewModel = createViewModel()
+        viewModel.createNote()
+        viewModel.createNote()
+        advanceUntilIdle()
+        val notesInFolder = noteRepository.allNotes.filter { it.folderId == biology.id }
+        assertEquals(3, notesInFolder.size)
+        assertFalse(viewModel.uiState.value.isCreatingNote)
+    }
+
+    @Test
+    fun failedCreateNoteResetsCreatingFlag() = runTest(testDispatcher) {
+        val viewModel = createViewModel(SystemFolderIds.trashFolderId)
+        viewModel.createNote()
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.isCreatingNote)
+    }
+
+    @Test
     fun consumePendingNavigationNoteIdClearsEvent() = runTest(testDispatcher) {
         val viewModel = createViewModel()
         viewModel.createNote()

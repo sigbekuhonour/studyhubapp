@@ -2,22 +2,16 @@ import SwiftUI
 
 @main
 struct StudyHubApp: App {
-    @State private var isLaunching = true
+    @State private var appEntryStore = SharedAppHost.shared.makeAppEntryStore()
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if isLaunching {
-                    SplashScreen()
-                } else {
-                    ContentView()
-                }
-            }
-            .animation(.easeOut(duration: 0.25), value: isLaunching)
-            .task {
-                try? await Task.sleep(for: .milliseconds(350))
-                isLaunching = false
-            }
+            RootScreen(store: appEntryStore, onRetry: retryAppEntry)
+                .preferredColorScheme(appEntryStore.themePreference.preferredColorScheme)
         }
+    }
+
+    private func retryAppEntry() {
+        appEntryStore = SharedAppHost.shared.makeAppEntryStore()
     }
 }
