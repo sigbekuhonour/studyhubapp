@@ -1,6 +1,9 @@
 package com.honoursigbeku.studyhubapp
 
+import android.animation.ObjectAnimator
 import android.os.Bundle
+import android.view.View
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -24,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,10 +36,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.honoursigbeku.studyhubapp.di.AppContainer
 import com.honoursigbeku.studyhubapp.domain.common.DomainError
+import com.honoursigbeku.studyhubapp.navigation.StudyHubNavHost
 import com.honoursigbeku.studyhubapp.presentation.app.AppEntryUiState
 import com.honoursigbeku.studyhubapp.presentation.app.AppEntryViewModel
 import com.honoursigbeku.studyhubapp.presentation.onboarding.OnboardingViewModel
-import com.honoursigbeku.studyhubapp.navigation.StudyHubNavHost
 import com.honoursigbeku.studyhubapp.ui.mapper.toUserMessage
 import com.honoursigbeku.studyhubapp.ui.screen.onboarding.OnboardingScreen
 import com.honoursigbeku.studyhubapp.ui.theme.StudyHubAppTheme
@@ -59,6 +63,19 @@ class MainActivity : ComponentActivity() {
         splashScreen.setKeepOnScreenCondition {
             val entryState = activeEntryViewModelState?.uiState?.value ?: AppEntryUiState.Loading
             entryState is AppEntryUiState.Loading
+        }
+        splashScreen.setOnExitAnimationListener { splashScreenViewProvider ->
+            ObjectAnimator.ofFloat(
+                splashScreenViewProvider.view,
+                View.ALPHA,
+                1f,
+                0f,
+            ).apply {
+                duration = SPLASH_EXIT_FADE_DURATION_MILLIS
+                interpolator = DecelerateInterpolator()
+                doOnEnd { splashScreenViewProvider.remove() }
+                start()
+            }
         }
 
         setContent {
@@ -115,6 +132,7 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val KEY_RETRY_GENERATION = "retry_generation"
+        const val SPLASH_EXIT_FADE_DURATION_MILLIS = 220L
     }
 }
 

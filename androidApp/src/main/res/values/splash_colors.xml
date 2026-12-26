@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#FFFAF7F2</color>
+    <color name="splash_bookmark_accent">#FF8C4A27</color>
+    <color name="splash_emblem_background">#FF1D3628</color>
+    <color name="splash_wordmark">#FF1C1B18</color>
+</resources>
