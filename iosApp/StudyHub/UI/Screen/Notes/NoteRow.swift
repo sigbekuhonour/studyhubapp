@@ -16,7 +16,7 @@ struct NoteRow: View {
                         .accessibilityLabel("note_pinned_accessibility")
                 }
                 Text(title)
-                    .font(EditorialTypography.cardTitle)
+                    .font(EditorialTypography.editorialCardTitle)
                     .foregroundStyle(EditorialColors.onBackground)
                     .lineLimit(EditorialDimensions.noteTitleLineLimit)
             }

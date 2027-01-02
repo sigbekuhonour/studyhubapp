@@ -20,7 +20,10 @@ enum EditorialDimensions {
     static let accentSwatchSize: CGFloat = 40
     static let accentSwatchSelectedRingWidth: CGFloat = 3
     static let folderIconSize: CGFloat = 44
-    static let quickAccessCardMinimumHeight: CGFloat = 104
+    static let folderAccentStripeWidth: CGFloat = 3
+    static let folderAccentStripeHeight: CGFloat = 36
+    static let quickAccessCardMinimumHeight: CGFloat = 96
+    static let listSearchBottomInset: CGFloat = 88
 
     static let emptyStateIconSize: CGFloat = 44
     static let emptyStateMaximumWidth: CGFloat = 360

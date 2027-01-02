@@ -86,6 +86,10 @@ struct OnboardingScreen: View {
         ZStack {
             RoundedRectangle(cornerRadius: EditorialDimensions.onboardingHeroContainerCornerRadius)
                 .fill(Color("SplashEmblemContainer"))
+                .overlay {
+                    RoundedRectangle(cornerRadius: EditorialDimensions.onboardingHeroContainerCornerRadius)
+                        .strokeBorder(EditorialColors.outlineVariant, lineWidth: EditorialDimensions.cardBorderWidth)
+                }
             FlippingFolioMark()
                 .frame(
                     width: EditorialDimensions.onboardingHeroIconSize,
@@ -192,6 +196,7 @@ struct OnboardingScreen: View {
         Button(action: advance) {
             Text(primaryButtonTitle)
                 .font(EditorialTypography.button)
+                .foregroundStyle(EditorialColors.onPrimary)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, EditorialDimensions.spacingSmall)
         }

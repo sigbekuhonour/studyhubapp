@@ -16,7 +16,7 @@ APK_PATH="$REPO_ROOT/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
 
 resolve_adb() {
   local sdk_dir
-  sdk_dir="$(android info sdk | awk '{print $NF}')"
+  sdk_dir="$(android info sdk | awk 'NR==1 {print $NF}')"
   if [[ -x "$sdk_dir/platform-tools/adb" ]]; then
     echo "$sdk_dir/platform-tools/adb"
   elif command -v adb >/dev/null 2>&1; then

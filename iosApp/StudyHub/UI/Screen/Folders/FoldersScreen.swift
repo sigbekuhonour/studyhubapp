@@ -3,6 +3,7 @@ import SwiftUI
 
 struct FoldersScreen: View {
     let store: FoldersStore
+    let onOpenDestination: (NavigationDestination) -> Void
 
     @State private var searchText = ""
     @State private var isPresentingCreateSheet = false
@@ -19,6 +20,7 @@ struct FoldersScreen: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .contentMargins(.bottom, EditorialDimensions.listSearchBottomInset, for: .scrollContent)
         .background(EditorialColors.background)
         .navigationTitle("folders_title")
         .searchable(text: $searchText, prompt: Text("folders_search_prompt"))
@@ -72,14 +74,18 @@ struct FoldersScreen: View {
 
     private var quickAccessSection: some View {
         Section {
-            ForEach(store.uiState.quickAccessFolders, id: \.identifier) { folder in
-                NavigationLink(value: NavigationDestination.noteList(folderId: folder.identifier, startsWithNewNote: false)) {
-                    quickAccessCard(for: folder)
+            HStack(spacing: EditorialDimensions.spacingMedium) {
+                ForEach(store.uiState.quickAccessFolders, id: \.identifier) { folder in
+                    Button {
+                        onOpenDestination(.noteList(folderId: folder.identifier, startsWithNewNote: false))
+                    } label: {
+                        quickAccessCard(for: folder)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
-                .listRowSeparator(.hidden)
-                .listRowBackground(Color.clear)
             }
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
         } header: {
             sectionHeader("folders_quick_access_section")
         }
@@ -124,15 +130,18 @@ struct FoldersScreen: View {
 
     private func customFolderRow(for folder: FolderListItem) -> some View {
         let editTarget = FolderEditTarget(folder: folder)
-        return NavigationLink(value: NavigationDestination.noteList(folderId: folder.identifier, startsWithNewNote: false)) {
-            FolderRow(
-                name: folder.name,
-                accentStyle: FolderAccentStyle.resolve(accentKey: folder.accentKey, fallbackSeed: folder.name),
-                noteCount: Int(folder.noteCount),
-                flashcardCount: Int(folder.flashcardCount)
-            )
+        return FolderRow(
+            name: folder.name,
+            accentStyle: FolderAccentStyle.resolve(accentKey: folder.accentKey, fallbackSeed: folder.name),
+            noteCount: Int(folder.noteCount),
+            flashcardCount: Int(folder.flashcardCount)
+        )
+        .background {
+            NavigationLink(value: NavigationDestination.noteList(folderId: folder.identifier, startsWithNewNote: false)) {
+                EmptyView()
+            }
+            .opacity(0)
         }
-        .buttonStyle(.plain)
         .listRowSeparator(.hidden)
         .listRowBackground(Color.clear)
         .swipeActions(edge: .trailing) {

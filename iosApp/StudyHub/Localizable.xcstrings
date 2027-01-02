@@ -732,7 +732,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Subjects"
+            "value" : "Subject Folders"
           }
         }
       }
@@ -742,7 +742,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folders"
+            "value" : "Workspace"
           }
         }
       }

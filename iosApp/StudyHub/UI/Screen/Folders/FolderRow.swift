@@ -7,7 +7,14 @@ struct FolderRow: View {
     let flashcardCount: Int
 
     var body: some View {
-        HStack(spacing: EditorialDimensions.spacingRegular) {
+        HStack(spacing: EditorialDimensions.spacingMedium) {
+            Capsule()
+                .fill(accentStyle.accent)
+                .frame(
+                    width: EditorialDimensions.folderAccentStripeWidth,
+                    height: EditorialDimensions.folderAccentStripeHeight
+                )
+                .accessibilityHidden(true)
             Image(systemName: "folder.fill")
                 .font(EditorialTypography.rowIcon)
                 .foregroundStyle(accentStyle.accent)
@@ -16,14 +23,18 @@ struct FolderRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: EditorialDimensions.spacingTiny) {
                 Text(name)
-                    .font(EditorialTypography.cardTitle)
+                    .font(EditorialTypography.editorialCardTitle)
                     .foregroundStyle(EditorialColors.onBackground)
-                HStack(spacing: EditorialDimensions.spacingMedium) {
+                HStack(spacing: EditorialDimensions.spacingSmall) {
                     Text("folder_note_count \(noteCount)")
-                    Text("folder_flashcard_count \(flashcardCount)")
+                        .font(EditorialTypography.caption)
+                        .foregroundStyle(EditorialColors.onSurfaceVariant)
+                    EditorialPillBadge(
+                        title: "folder_flashcard_count \(flashcardCount)",
+                        containerColor: accentStyle.container,
+                        contentColor: accentStyle.onContainer
+                    )
                 }
-                .font(EditorialTypography.caption)
-                .foregroundStyle(EditorialColors.onSurfaceVariant)
             }
             Spacer()
             Image(systemName: "chevron.right")
