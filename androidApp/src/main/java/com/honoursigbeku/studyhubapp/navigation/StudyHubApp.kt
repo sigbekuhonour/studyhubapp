@@ -1,0 +1,130 @@
+package com.honoursigbeku.studyhubapp.navigation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.honoursigbeku.studyhubapp.R
+import com.honoursigbeku.studyhubapp.domain.common.DomainError
+import com.honoursigbeku.studyhubapp.presentation.app.AppEntryUiState
+import com.honoursigbeku.studyhubapp.presentation.app.AppEntryViewModel
+import com.honoursigbeku.studyhubapp.presentation.onboarding.OnboardingViewModel
+import com.honoursigbeku.studyhubapp.ui.mapper.toUserMessage
+import com.honoursigbeku.studyhubapp.ui.screen.onboarding.OnboardingScreen
+import com.honoursigbeku.studyhubapp.ui.theme.StudyHubAppTheme
+import com.honoursigbeku.studyhubapp.ui.theme.StudyHubTheme
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun StudyHubApp(
+    entryViewModel: AppEntryViewModel = koinViewModel(),
+) {
+    val entryState by entryViewModel.uiState.collectAsStateWithLifecycle()
+    val themePreference by entryViewModel.themePreference.collectAsStateWithLifecycle()
+
+    StudyHubAppTheme(themePreference = themePreference) {
+        when (val currentEntryState = entryState) {
+            AppEntryUiState.Loading -> Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background,
+            ) {
+                Box(modifier = Modifier.fillMaxSize())
+            }
+
+            AppEntryUiState.NeedsOnboarding -> OnboardingEntryHost()
+
+            AppEntryUiState.Ready -> StudyHubNavHost()
+
+            is AppEntryUiState.Failed -> AppEntryErrorContent(
+                error = currentEntryState.error,
+                onRetryClick = entryViewModel::retry,
+            )
+        }
+    }
+}
+
+@Composable
+private fun OnboardingEntryHost(
+    onboardingViewModel: OnboardingViewModel = koinViewModel(),
+) {
+    val onboardingState by onboardingViewModel.uiState.collectAsStateWithLifecycle()
+
+    StudyHubAppTheme(themePreference = onboardingState.themePreference) {
+        OnboardingScreen(
+            uiState = onboardingState,
+            onSelectStep = onboardingViewModel::selectStep,
+            onToggleStarterFolder = onboardingViewModel::toggleStarterFolder,
+            onCustomFolderInputChange = onboardingViewModel::updateCustomFolderInput,
+            onAddCustomFolder = onboardingViewModel::addCustomFolder,
+            onSelectThemePreference = onboardingViewModel::selectThemePreference,
+            onSkipClick = onboardingViewModel::skip,
+            onCompleteClick = onboardingViewModel::completeOnboarding,
+            onDismissError = onboardingViewModel::dismissError,
+        )
+    }
+}
+
+@Composable
+private fun AppEntryErrorContent(
+    error: DomainError,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dimensions = StudyHubTheme.dimensions
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(dimensions.spacingXxl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(dimensions.spacingMd, Alignment.CenterVertically),
+        ) {
+            Text(
+                text = stringResource(R.string.entry_error_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(R.string.entry_error_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = error.toUserMessage(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+            )
+            Button(
+                onClick = onRetryClick,
+                shape = RoundedCornerShape(dimensions.radiusMd),
+                modifier = Modifier.defaultMinSize(minHeight = dimensions.minTouchTarget),
+            ) {
+                Text(
+                    text = stringResource(R.string.common_retry),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
+    }
+}

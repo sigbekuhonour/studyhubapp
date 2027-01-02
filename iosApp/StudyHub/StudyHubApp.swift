@@ -6,12 +6,8 @@ struct StudyHubApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootScreen(store: appEntryStore, onRetry: retryAppEntry)
+            RootScreen(store: appEntryStore)
                 .preferredColorScheme(appEntryStore.themePreference.preferredColorScheme)
         }
-    }
-
-    private func retryAppEntry() {
-        appEntryStore = SharedAppHost.shared.makeAppEntryStore()
     }
 }

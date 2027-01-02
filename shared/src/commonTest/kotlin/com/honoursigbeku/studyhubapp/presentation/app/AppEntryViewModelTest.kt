@@ -79,4 +79,33 @@ class AppEntryViewModelTest : MainDispatcherTest() {
             viewModel.uiState.value,
         )
     }
+
+    @Test
+    fun retryRecoversFromSettingsFailure() = runTest(testDispatcher) {
+        var attempt = 0
+        val settings = WorkspaceSettings(
+            hasCompletedOnboarding = true,
+            themePreference = ThemePreference.DARK,
+            createdAt = fixtureInstant,
+        )
+        val flakySettings = flow {
+            attempt += 1
+            if (attempt == 1) {
+                throw IllegalStateException("temporary disk lock")
+            }
+            emit(settings)
+        }
+        val viewModel = AppEntryViewModel(StubWorkspaceRepository(flakySettings))
+        advanceUntilIdle()
+        assertEquals(
+            AppEntryUiState.Failed(DomainError.StorageError("temporary disk lock")),
+            viewModel.uiState.value,
+        )
+
+        viewModel.retry()
+        advanceUntilIdle()
+
+        assertEquals(AppEntryUiState.Ready, viewModel.uiState.value)
+        assertEquals(ThemePreference.DARK, viewModel.themePreference.value)
+    }
 }

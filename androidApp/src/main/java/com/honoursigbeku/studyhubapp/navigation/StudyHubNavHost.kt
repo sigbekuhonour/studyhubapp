@@ -5,15 +5,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.honoursigbeku.studyhubapp.di.AppContainer
 import com.honoursigbeku.studyhubapp.domain.library.FolderId
 import com.honoursigbeku.studyhubapp.domain.note.NoteId
 import com.honoursigbeku.studyhubapp.domain.workspace.SystemFolderIds
@@ -25,10 +21,11 @@ import com.honoursigbeku.studyhubapp.ui.screen.flashcards.FlashcardsScreen
 import com.honoursigbeku.studyhubapp.ui.screen.folders.FoldersScreen
 import com.honoursigbeku.studyhubapp.ui.screen.notes.NoteEditorScreen
 import com.honoursigbeku.studyhubapp.ui.screen.notes.NoteListScreen
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun StudyHubNavHost(
-    appContainer: AppContainer,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
@@ -38,16 +35,10 @@ fun StudyHubNavHost(
         modifier = modifier,
     ) {
         composable<FoldersRoute> {
-            val foldersViewModel: FoldersViewModel = viewModel(
-                factory = viewModelFactory {
-                    initializer { appContainer.createFoldersViewModel() }
-                },
-            )
-            val quickNoteViewModel: NoteListViewModel = viewModel(
+            val foldersViewModel: FoldersViewModel = koinViewModel()
+            val quickNoteViewModel: NoteListViewModel = koinViewModel(
                 key = "folders_quick_note_creator",
-                factory = viewModelFactory {
-                    initializer { appContainer.createNoteListViewModel(SystemFolderIds.quickNotesFolderId) }
-                },
+                parameters = { parametersOf(SystemFolderIds.quickNotesFolderId) },
             )
             val uiState by foldersViewModel.uiState.collectAsStateWithLifecycle()
             val quickNoteState by quickNoteViewModel.uiState.collectAsStateWithLifecycle()
@@ -80,11 +71,9 @@ fun StudyHubNavHost(
         composable<NoteListRoute> { backStackEntry ->
             val route: NoteListRoute = backStackEntry.toRoute()
             val folderId = FolderId(route.folderId)
-            val noteListViewModel: NoteListViewModel = viewModel(
+            val noteListViewModel: NoteListViewModel = koinViewModel(
                 key = "note_list_${route.folderId}",
-                factory = viewModelFactory {
-                    initializer { appContainer.createNoteListViewModel(folderId) }
-                },
+                parameters = { parametersOf(folderId) },
             )
             val uiState by noteListViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -115,11 +104,9 @@ fun StudyHubNavHost(
         composable<NoteEditorRoute> { backStackEntry ->
             val route: NoteEditorRoute = backStackEntry.toRoute()
             val noteId = NoteId(route.noteId)
-            val noteEditorViewModel: NoteEditorViewModel = viewModel(
+            val noteEditorViewModel: NoteEditorViewModel = koinViewModel(
                 key = "note_editor_${route.noteId}",
-                factory = viewModelFactory {
-                    initializer { appContainer.createNoteEditorViewModel(noteId) }
-                },
+                parameters = { parametersOf(noteId) },
             )
             val uiState by noteEditorViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -149,11 +136,9 @@ fun StudyHubNavHost(
         composable<FlashcardsRoute> { backStackEntry ->
             val route: FlashcardsRoute = backStackEntry.toRoute()
             val noteId = NoteId(route.noteId)
-            val flashcardsViewModel: FlashcardsViewModel = viewModel(
+            val flashcardsViewModel: FlashcardsViewModel = koinViewModel(
                 key = "flashcards_${route.noteId}",
-                factory = viewModelFactory {
-                    initializer { appContainer.createFlashcardsViewModel(noteId) }
-                },
+                parameters = { parametersOf(noteId) },
             )
             val uiState by flashcardsViewModel.uiState.collectAsStateWithLifecycle()
 

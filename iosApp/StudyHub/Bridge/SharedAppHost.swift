@@ -4,27 +4,27 @@ import Shared
 final class SharedAppHost {
     static let shared = SharedAppHost()
 
-    private let container = IosAppContainer()
+    private let bridge = IosKoinBridge()
 
     private init() {}
 
     func makeAppEntryStore() -> AppEntryStore {
-        AppEntryStore(owner: container.createAppEntryViewModelOwner())
+        AppEntryStore(owner: bridge.createAppEntryViewModelOwner())
     }
 
     func makeOnboardingStore() -> OnboardingStore {
-        OnboardingStore(owner: container.createOnboardingViewModelOwner())
+        OnboardingStore(owner: bridge.createOnboardingViewModelOwner())
     }
 
     func makeFoldersStore() -> FoldersStore {
-        FoldersStore(owner: container.createFoldersViewModelOwner())
+        FoldersStore(owner: bridge.createFoldersViewModelOwner())
     }
 
     func makeNoteListStore(folderId: EntityIdentifier) -> NoteListStore {
-        NoteListStore(owner: container.createNoteListViewModelOwner(folderId: folderId.rawValue))
+        NoteListStore(owner: bridge.createNoteListViewModelOwner(folderId: folderId.rawValue))
     }
 
     func makeNoteEditorStore(noteId: EntityIdentifier) -> NoteEditorStore {
-        NoteEditorStore(owner: container.createNoteEditorViewModelOwner(noteId: noteId.rawValue))
+        NoteEditorStore(owner: bridge.createNoteEditorViewModelOwner(noteId: noteId.rawValue))
     }
 }
