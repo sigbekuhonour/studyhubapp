@@ -53,6 +53,9 @@
 		A10000040000000000000138 /* NoteEditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000138 /* NoteEditorScreen.swift */; };
 		A10000040000000000000139 /* DestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000139 /* DestinationView.swift */; };
 		A10000040000000000000140 /* FlashcardsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000140 /* FlashcardsScreen.swift */; };
+		A10000040000000000000144 /* FlashcardStudyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000144 /* FlashcardStudyContent.swift */; };
+		A10000040000000000000145 /* FlashcardFlipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000145 /* FlashcardFlipCard.swift */; };
+		A10000040000000000000146 /* FlashcardManageList.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000146 /* FlashcardManageList.swift */; };
 		A10000040000000000000141 /* ReadyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000141 /* ReadyScreen.swift */; };
 		A10000040000000000000142 /* RootScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000142 /* RootScreen.swift */; };
 		A10000040000000000000143 /* FlashcardsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000030000000000000143 /* FlashcardsStore.swift */; };
@@ -106,6 +109,9 @@
 		A10000030000000000000138 /* NoteEditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEditorScreen.swift; sourceTree = "<group>"; };
 		A10000030000000000000139 /* DestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationView.swift; sourceTree = "<group>"; };
 		A10000030000000000000140 /* FlashcardsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardsScreen.swift; sourceTree = "<group>"; };
+		A10000030000000000000144 /* FlashcardStudyContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardStudyContent.swift; sourceTree = "<group>"; };
+		A10000030000000000000145 /* FlashcardFlipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardFlipCard.swift; sourceTree = "<group>"; };
+		A10000030000000000000146 /* FlashcardManageList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardManageList.swift; sourceTree = "<group>"; };
 		A10000030000000000000141 /* ReadyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadyScreen.swift; sourceTree = "<group>"; };
 		A10000030000000000000142 /* RootScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootScreen.swift; sourceTree = "<group>"; };
 		A10000030000000000000143 /* FlashcardsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardsStore.swift; sourceTree = "<group>"; };
@@ -289,6 +295,9 @@
 			isa = PBXGroup;
 			children = (
 				A10000030000000000000140 /* FlashcardsScreen.swift */,
+				A10000030000000000000144 /* FlashcardStudyContent.swift */,
+				A10000030000000000000145 /* FlashcardFlipCard.swift */,
+				A10000030000000000000146 /* FlashcardManageList.swift */,
 			);
 			path = Flashcards;
 			sourceTree = "<group>";
@@ -465,6 +474,9 @@
 				A10000040000000000000138 /* NoteEditorScreen.swift in Sources */,
 				A10000040000000000000139 /* DestinationView.swift in Sources */,
 				A10000040000000000000140 /* FlashcardsScreen.swift in Sources */,
+				A10000040000000000000144 /* FlashcardStudyContent.swift in Sources */,
+				A10000040000000000000145 /* FlashcardFlipCard.swift in Sources */,
+				A10000040000000000000146 /* FlashcardManageList.swift in Sources */,
 				A10000040000000000000141 /* ReadyScreen.swift in Sources */,
 				A10000040000000000000142 /* RootScreen.swift in Sources */,
 				A10000040000000000000005 /* SplashDimensions.swift in Sources */,
