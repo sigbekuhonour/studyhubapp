@@ -271,6 +271,16 @@
         }
       }
     },
+    "editor_trash_readonly_badge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Trash"
+          }
+        }
+      }
+    },
     "editor_trash_title" : {
       "localizations" : {
         "en" : {

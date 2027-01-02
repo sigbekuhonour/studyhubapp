@@ -1,8 +1,8 @@
 package com.honoursigbeku.studyhubapp.ui.screen.notes
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -109,45 +110,50 @@ internal fun NoteEditorBottomBar(
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         tonalElevation = dimensions.elevationSubtle,
-        border = BorderStroke(dimensions.hairline, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = dimensions.spacingLg, vertical = dimensions.spacingSm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dimensions.spacingMd),
-        ) {
-            FilledTonalButton(
-                onClick = onOpenFlashcardsClick,
-                shape = RoundedCornerShape(dimensions.radiusPill),
+        Column(modifier = Modifier.fillMaxWidth()) {
+            HorizontalDivider(
+                thickness = dimensions.hairline,
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = dimensions.minTouchTarget),
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = dimensions.spacingLg, vertical = dimensions.spacingSm),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(dimensions.spacingMd),
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.flashcards_icon),
-                    contentDescription = null,
-                    modifier = Modifier.size(dimensions.iconSm),
-                )
-                Spacer(modifier = Modifier.width(dimensions.spacingSm))
-                Text(
-                    text = stringResource(R.string.editor_study_cards_pill, flashcardCount),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-            }
-
-            if (!isInTrash) {
-                OutlinedButton(
-                    onClick = onAddCardClick,
+                FilledTonalButton(
+                    onClick = onOpenFlashcardsClick,
                     shape = RoundedCornerShape(dimensions.radiusPill),
-                    modifier = Modifier.defaultMinSize(minHeight = dimensions.minTouchTarget),
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = dimensions.minTouchTarget),
                 ) {
+                    Icon(
+                        painter = painterResource(R.drawable.flashcards_icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(dimensions.iconSm),
+                    )
+                    Spacer(modifier = Modifier.width(dimensions.spacingSm))
                     Text(
-                        text = stringResource(R.string.editor_add_card_action),
+                        text = stringResource(R.string.editor_study_cards_pill, flashcardCount),
                         style = MaterialTheme.typography.labelLarge,
                     )
+                }
+
+                if (!isInTrash) {
+                    OutlinedButton(
+                        onClick = onAddCardClick,
+                        shape = RoundedCornerShape(dimensions.radiusPill),
+                        modifier = Modifier.defaultMinSize(minHeight = dimensions.minTouchTarget),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.editor_add_card_action),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
                 }
             }
         }
