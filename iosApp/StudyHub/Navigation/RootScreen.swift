@@ -3,7 +3,6 @@ import SwiftUI
 
 struct RootScreen: View {
     let store: AppEntryStore
-    let onRetry: () -> Void
 
     var body: some View {
         switch onEnum(of: store.uiState) {
@@ -26,7 +25,7 @@ struct RootScreen: View {
             title: String(localized: "startup_failed_title"),
             message: DomainErrorMapper.message(for: error),
             actionTitle: String(localized: "action_retry"),
-            onAction: onRetry
+            onAction: store.retry
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(EditorialColors.background.ignoresSafeArea())
