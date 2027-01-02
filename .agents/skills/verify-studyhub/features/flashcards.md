@@ -12,7 +12,9 @@ Each note has a linked active-recall flashcard deck supporting quick card creati
 
 - Inside any non-trashed note in `NoteEditorScreen`, tap `+ Add Card` to add a card inline, or tap `Study Cards (N)` to open `FlashcardsScreen`.
 
-## Driving it on Android (`verify-studyhub`)
+## Driving it with verify-studyhub
+
+### Android
 
 Preconditions:
 
@@ -25,7 +27,7 @@ Preconditions:
 - **Switch to Manage mode (create, edit, delete).** Tap `Manage` (`tap-text --text "Manage"`). Verify the card row appears with `Edit flashcard` and `Delete flashcard` actions; test adding a second card via `New Card`, editing an existing card, and deleting a card.
 - **Proof & persistence.** Capture `layout` + `screenshot` in `/tmp/studyhub-verify-evidence/$RUN_ID/flashcards/`, then `restart`, reopen the note, and confirm `Study Cards (1)` persists.
 
-## Driving it on iOS Simulator (`iPhone 17`)
+### iOS Simulator (`iPhone 17`)
 
 Preconditions:
 
@@ -33,8 +35,8 @@ Preconditions:
 - A saved note is open in `NoteEditorScreen`.
 
 - **Quick-add & open Flashcards.** Tap `+ Add Card` in `NoteEditorScreen`, enter a question and answer, and tap `Save`. Confirm the pill updates to `Study Cards (1)` and tap it to navigate to `FlashcardsScreen`.
-- **Study mode.** Verify `QUESTION` face, progress indicator (`1 / N`), card flip to `ANSWER`, and `Previous` / `Next` navigation across multiple cards.
-- **Manage mode.** Switch to `Manage` to verify `New Card` creation, editing an existing card via `FlashcardFormSheet`, and deleting a card.
+- **Study mode.** Tap `+` in the toolbar to create a second card so both navigation controls are enabled. Verify the `QUESTION` face, progress indicator (`1 / 2`), card flip to `ANSWER`, and `Next` / `Previous` navigation across both cards.
+- **Manage mode.** Switch to `Manage` to verify editing an existing card via `FlashcardFormSheet`, adding another card via `+`, and deleting a card via swipe action.
 - **Proof & persistence.** Capture screenshots with `xcrun simctl io booted screenshot <path>` for Study and Manage modes, terminate and relaunch `com.honoursigbeku.studyhubapp`, and confirm the deck persists from `studyhub_local.db`.
 
 ## Gotchas
