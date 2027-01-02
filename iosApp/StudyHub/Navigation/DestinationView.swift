@@ -13,8 +13,10 @@ struct DestinationView: View {
             StoreScopedView(makeStore: { SharedAppHost.shared.makeNoteEditorStore(noteId: noteId) }) { store in
                 NoteEditorScreen(store: store)
             }
-        case .flashcards:
-            FlashcardsPlaceholderScreen()
+        case .flashcards(let noteId):
+            StoreScopedView(makeStore: { SharedAppHost.shared.makeFlashcardsStore(noteId: noteId) }) { store in
+                FlashcardsScreen(store: store)
+            }
         }
     }
 }

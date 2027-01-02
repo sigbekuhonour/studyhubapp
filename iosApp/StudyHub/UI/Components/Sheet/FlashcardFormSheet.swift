@@ -1,13 +1,35 @@
 import SwiftUI
 
 struct FlashcardFormSheet: View {
+    let title: LocalizedStringKey
+    let confirmTitle: LocalizedStringKey
     let errorMessage: String?
     let onDismissError: () -> Void
     let onSave: (String, String) -> Void
     let onCancel: () -> Void
 
-    @State private var prompt = ""
-    @State private var answer = ""
+    @State private var prompt: String
+    @State private var answer: String
+
+    init(
+        title: LocalizedStringKey = "flashcard_form_title",
+        confirmTitle: LocalizedStringKey = "action_save",
+        initialPrompt: String = "",
+        initialAnswer: String = "",
+        errorMessage: String?,
+        onDismissError: @escaping () -> Void,
+        onSave: @escaping (String, String) -> Void,
+        onCancel: @escaping () -> Void
+    ) {
+        self.title = title
+        self.confirmTitle = confirmTitle
+        self.errorMessage = errorMessage
+        self.onDismissError = onDismissError
+        self.onSave = onSave
+        self.onCancel = onCancel
+        _prompt = State(initialValue: initialPrompt)
+        _answer = State(initialValue: initialAnswer)
+    }
 
     var body: some View {
         NavigationStack {
@@ -23,7 +45,7 @@ struct FlashcardFormSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(EditorialColors.background)
-            .navigationTitle("flashcard_form_title")
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .errorBanner(message: errorMessage, onDismiss: onDismissError)
             .toolbar {
@@ -31,7 +53,7 @@ struct FlashcardFormSheet: View {
                     Button("action_cancel", action: onCancel)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("action_save") { onSave(prompt, answer) }
+                    Button(confirmTitle) { onSave(prompt, answer) }
                         .disabled(isIncomplete)
                 }
             }

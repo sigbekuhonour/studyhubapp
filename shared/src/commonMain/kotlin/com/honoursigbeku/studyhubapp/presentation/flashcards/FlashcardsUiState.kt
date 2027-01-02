@@ -25,6 +25,7 @@ data class FlashcardsUiState(
     val currentIndex: Int,
     val isAnswerVisible: Boolean,
     val error: DomainError?,
+    val completedMutationCount: Int = 0,
 ) {
     val currentCard: FlashcardItem?
         get() = flashcards.getOrNull(currentIndex)
@@ -48,6 +49,7 @@ data class FlashcardsUiState(
             currentIndex = 0,
             isAnswerVisible = false,
             error = null,
+            completedMutationCount = 0,
         )
     }
 }

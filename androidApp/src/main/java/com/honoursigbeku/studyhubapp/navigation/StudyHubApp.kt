@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,7 +43,12 @@ fun StudyHubApp(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background,
             ) {
-                Box(modifier = Modifier.fillMaxSize())
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
             }
 
             AppEntryUiState.NeedsOnboarding -> OnboardingEntryHost()
@@ -95,7 +101,10 @@ private fun AppEntryErrorContent(
                 .fillMaxSize()
                 .padding(dimensions.spacingXxl),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(dimensions.spacingMd, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensions.spacingMd,
+                Alignment.CenterVertically
+            ),
         ) {
             Text(
                 text = stringResource(R.string.entry_error_title),

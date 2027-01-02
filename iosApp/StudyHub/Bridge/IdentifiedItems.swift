@@ -11,3 +11,9 @@ extension NoteListItem {
         EntityIdentifier(rawValue: id)
     }
 }
+
+extension FlashcardItem {
+    var identifier: EntityIdentifier {
+        EntityIdentifier(rawValue: id)
+    }
+}
