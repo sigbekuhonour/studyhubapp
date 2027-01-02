@@ -443,6 +443,16 @@
         }
       }
     },
+    "flashcard_form_edit_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Card"
+          }
+        }
+      }
+    },
     "flashcard_form_front_accessibility" : {
       "localizations" : {
         "en" : {
@@ -483,22 +493,262 @@
         }
       }
     },
-    "flashcards_placeholder_message" : {
+    "flashcards_add_card_accessibility" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Studying your cards is coming soon."
+            "value" : "Add flashcard"
           }
         }
       }
     },
-    "flashcards_placeholder_title" : {
+    "flashcards_card_accessibility %lld %lld %@ %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flashcards"
+            "value" : "Card %1$lld of %2$lld, %3$@: %4$@"
+          }
+        }
+      }
+    },
+    "flashcards_card_hint_question" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to show question"
+          }
+        }
+      }
+    },
+    "flashcards_card_hint_reveal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to reveal answer"
+          }
+        }
+      }
+    },
+    "flashcards_create_first_action" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create First Card"
+          }
+        }
+      }
+    },
+    "flashcards_delete_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This flashcard will be permanently deleted."
+          }
+        }
+      }
+    },
+    "flashcards_delete_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this flashcard?"
+          }
+        }
+      }
+    },
+    "flashcards_edit_card_hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to edit flashcard"
+          }
+        }
+      }
+    },
+    "flashcards_empty_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your first card from this note to start studying."
+          }
+        }
+      }
+    },
+    "flashcards_empty_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No flashcards yet"
+          }
+        }
+      }
+    },
+    "flashcards_face_answer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer"
+          }
+        }
+      }
+    },
+    "flashcards_face_question" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
+          }
+        }
+      }
+    },
+    "flashcards_flip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flip"
+          }
+        }
+      }
+    },
+    "flashcards_flip_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flip card"
+          }
+        }
+      }
+    },
+    "flashcards_loading_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading flashcards"
+          }
+        }
+      }
+    },
+    "flashcards_mode_manage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage"
+          }
+        }
+      }
+    },
+    "flashcards_mode_picker_label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flashcards mode"
+          }
+        }
+      }
+    },
+    "flashcards_mode_study" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study"
+          }
+        }
+      }
+    },
+    "flashcards_next" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "flashcards_next_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next card"
+          }
+        }
+      }
+    },
+    "flashcards_previous" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous"
+          }
+        }
+      }
+    },
+    "flashcards_previous_accessibility" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous card"
+          }
+        }
+      }
+    },
+    "flashcards_progress_count %lld %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "flashcards_progress_label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress"
+          }
+        }
+      }
+    },
+    "flashcards_tap_to_reveal_answer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap card to reveal answer"
+          }
+        }
+      }
+    },
+    "flashcards_tap_to_show_question" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap card to show question"
           }
         }
       }

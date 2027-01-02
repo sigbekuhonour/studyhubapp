@@ -27,4 +27,8 @@ final class SharedAppHost {
     func makeNoteEditorStore(noteId: EntityIdentifier) -> NoteEditorStore {
         NoteEditorStore(owner: bridge.createNoteEditorViewModelOwner(noteId: noteId.rawValue))
     }
+
+    func makeFlashcardsStore(noteId: EntityIdentifier) -> FlashcardsStore {
+        FlashcardsStore(owner: bridge.createFlashcardsViewModelOwner(noteId: noteId.rawValue))
+    }
 }
