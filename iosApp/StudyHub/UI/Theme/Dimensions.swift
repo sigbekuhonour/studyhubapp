@@ -48,7 +48,6 @@ enum EditorialDimensions {
     static let onboardingPageIndicatorBottomInset: CGFloat = 56
 
     static let minimumTouchTarget: CGFloat = 44
-    static let flashcardStudyMinimumHeight: CGFloat = 280
     static let flashcardActiveBorderWidth: CGFloat = 2
     static let flashcardFlipHalfAngle: Double = 90
     static let flashcardFlipFullAngle: Double = 180

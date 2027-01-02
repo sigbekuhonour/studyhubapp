@@ -37,6 +37,9 @@ struct FlashcardsScreen: View {
         .sheet(item: $activeSheetMode) { mode in
             flashcardSheet(for: mode)
         }
+        .onChange(of: store.uiState.completedMutationCount) { _, _ in
+            activeSheetMode = nil
+        }
         .confirmationDialog(
             "flashcards_delete_title",
             isPresented: isConfirmingDelete,
@@ -150,7 +153,6 @@ struct FlashcardsScreen: View {
                 onDismissError: store.dismissError,
                 onSave: { prompt, answer in
                     store.createFlashcard(prompt: prompt, answer: answer)
-                    activeSheetMode = nil
                 },
                 onCancel: { activeSheetMode = nil }
             )
@@ -164,7 +166,6 @@ struct FlashcardsScreen: View {
                 onDismissError: store.dismissError,
                 onSave: { prompt, answer in
                     store.updateFlashcard(card.identifier, prompt: prompt, answer: answer)
-                    activeSheetMode = nil
                 },
                 onCancel: { activeSheetMode = nil }
             )

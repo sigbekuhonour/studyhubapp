@@ -16,7 +16,7 @@ struct FlashcardFlipCard: View {
                 frontFace
                 backFace
             }
-            .frame(maxWidth: .infinity, minHeight: EditorialDimensions.flashcardStudyMinimumHeight, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .buttonStyle(.plain)
         .animation(flipAnimation, value: isAnswerVisible)
@@ -116,14 +116,15 @@ private struct FlashcardFaceView: View {
                 containerColor: badgeContainerColor,
                 contentColor: badgeContentColor
             )
-            ScrollView {
-                Text(bodyText)
-                    .font(bodyFont)
-                    .foregroundStyle(EditorialColors.onBackground)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
+            GeometryReader { proxy in
+                ScrollView {
+                    Text(bodyText)
+                        .font(bodyFont)
+                        .foregroundStyle(EditorialColors.onBackground)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+                }
             }
-            .defaultScrollAnchor(.center)
             Text(hintTitle)
                 .font(EditorialTypography.caption)
                 .foregroundStyle(EditorialColors.outline)

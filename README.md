@@ -89,7 +89,7 @@ No API keys, `.env` files, or external backend configuration are required.
 
 ## Building & Testing
 
-Always run Gradle with JDK 21:
+Always run Gradle with JDK 21 by pointing `JAVA_HOME` to your local JDK 21 installation (for example, on Apple Silicon macOS with Homebrew):
 
 ```bash
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home

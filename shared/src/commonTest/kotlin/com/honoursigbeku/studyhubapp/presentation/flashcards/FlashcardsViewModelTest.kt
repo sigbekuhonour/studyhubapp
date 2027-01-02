@@ -213,4 +213,28 @@ class FlashcardsViewModelTest : MainDispatcherTest() {
         viewModel.dismissError()
         assertNull(viewModel.uiState.value.error)
     }
+
+    @Test
+    fun createFlashcardIncrementsCompletedMutationCountOnSuccess() = runTest(testDispatcher) {
+        val viewModel = loadedViewModel()
+        viewModel.createFlashcard("Cell wall?", "Cellulose")
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.completedMutationCount)
+    }
+
+    @Test
+    fun updateFlashcardIncrementsCompletedMutationCountOnSuccess() = runTest(testDispatcher) {
+        val viewModel = viewModelWithThreeCards()
+        viewModel.updateFlashcard(firstCard.id, "Energy organelle?", "Mitochondrion")
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.completedMutationCount)
+    }
+
+    @Test
+    fun failedMutationDoesNotIncrementCompletedMutationCount() = runTest(testDispatcher) {
+        val viewModel = loadedViewModel()
+        viewModel.createFlashcard("Cell wall?", " ")
+        advanceUntilIdle()
+        assertEquals(0, viewModel.uiState.value.completedMutationCount)
+    }
 }

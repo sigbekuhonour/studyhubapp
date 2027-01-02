@@ -23,6 +23,7 @@ struct FlashcardStudyContent: View {
                 onFlip: onFlip
             )
             .id(card.identifier)
+            .layoutPriority(1)
             studyControls
         }
         .padding(.horizontal, EditorialDimensions.screenHorizontalPadding)

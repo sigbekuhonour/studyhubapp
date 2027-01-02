@@ -14,7 +14,7 @@ All data is 100% local on-device SQLite. There is no cloud backend, authenticati
 
 ## Commands
 
-Gradle `8.13` requires **JDK 21**. Always set `JAVA_HOME` before invoking `./gradlew`:
+Gradle `8.13` requires **JDK 21**. Point `JAVA_HOME` to your local JDK 21 installation before invoking `./gradlew` (example for Apple Silicon macOS with Homebrew):
 
 ```bash
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home

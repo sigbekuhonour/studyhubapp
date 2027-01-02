@@ -57,11 +57,11 @@ class FlashcardsViewModel(
     }
 
     fun createFlashcard(prompt: String, answer: String) {
-        performAction { flashcardUseCases.createFlashcard(noteId, prompt, answer) }
+        performMutation { flashcardUseCases.createFlashcard(noteId, prompt, answer) }
     }
 
     fun updateFlashcard(flashcardId: FlashcardId, prompt: String, answer: String) {
-        performAction { flashcardUseCases.updateFlashcard(flashcardId, prompt, answer) }
+        performMutation { flashcardUseCases.updateFlashcard(flashcardId, prompt, answer) }
     }
 
     fun deleteFlashcard(flashcardId: FlashcardId) {
@@ -108,6 +108,21 @@ class FlashcardsViewModel(
 
     private fun <T> performAction(operation: suspend () -> DomainResult<T>) {
         viewModelScope.launchDomainOperation(operation = operation, onFailure = ::showError)
+    }
+
+    private fun <T> performMutation(operation: suspend () -> DomainResult<T>) {
+        viewModelScope.launchDomainOperation(
+            operation = operation,
+            onFailure = ::showError,
+            onSuccess = {
+                mutableUiState.update {
+                    it.copy(
+                        error = null,
+                        completedMutationCount = it.completedMutationCount + 1,
+                    )
+                }
+            },
+        )
     }
 
     private fun showError(error: DomainError) {

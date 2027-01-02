@@ -29,7 +29,7 @@ Preconditions:
 
 Preconditions:
 
-- Built and launched via `verify-studyhub.sh ios-smoke --run-id "$RUN_ID"` (or `xcodebuild` + `xcrun simctl launch booted com.honoursigbeku.studyhubapp`).
+- Boot the `iPhone 17` simulator before running `verify-studyhub.sh ios-smoke --run-id "$RUN_ID"` (since `ios-smoke` shuts down a simulator it starts), or boot and launch the app again afterward via `xcrun simctl boot "iPhone 17"` and `xcrun simctl launch booted com.honoursigbeku.studyhubapp`.
 - A saved note is open in `NoteEditorScreen`.
 
 - **Quick-add & open Flashcards.** Tap `+ Add Card` in `NoteEditorScreen`, enter a question and answer, and tap `Save`. Confirm the pill updates to `Study Cards (1)` and tap it to navigate to `FlashcardsScreen`.
