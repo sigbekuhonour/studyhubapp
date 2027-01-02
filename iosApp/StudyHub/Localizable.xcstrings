@@ -191,6 +191,16 @@
         }
       }
     },
+    "editor_folder_chip_fallback" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder"
+          }
+        }
+      }
+    },
     "editor_missing_message" : {
       "localizations" : {
         "en" : {
@@ -267,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You can restore it from Trash later."
+          }
+        }
+      }
+    },
+    "editor_trash_readonly_badge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Trash"
           }
         }
       }

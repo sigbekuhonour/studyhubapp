@@ -6,6 +6,7 @@ struct NoteEditorScreen: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var draftTitle = ""
     @State private var draftContent = ""
     @State private var hasLoadedDraft = false
@@ -60,6 +61,11 @@ struct NoteEditorScreen: View {
         store.uiState.folderId.map { EntityIdentifier(rawValue: $0) }
     }
 
+    private var currentFolder: FolderListItem? {
+        guard let currentFolderIdentifier else { return nil }
+        return store.uiState.availableFolders.first { $0.identifier == currentFolderIdentifier }
+    }
+
     private func loadDraftIfNeeded() {
         let uiState = store.uiState
         guard hasLoadedDraft == false, uiState.isLoading == false, uiState.isNoteMissing == false else { return }
@@ -79,12 +85,15 @@ struct NoteEditorScreen: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: EditorialDimensions.spacingRegular) {
+                    metadataRow
                     TextField("editor_title_placeholder", text: $draftTitle, axis: .vertical)
                         .font(EditorialTypography.editorTitle)
                         .foregroundStyle(EditorialColors.onBackground)
                         .accessibilityLabel("editor_title_accessibility")
+                    Divider()
+                        .overlay(EditorialColors.outlineVariant)
                     TextField("editor_body_placeholder", text: $draftContent, axis: .vertical)
-                        .font(EditorialTypography.editorBody)
+                        .font(EditorialTypography.body)
                         .foregroundStyle(EditorialColors.onBackground)
                         .lineLimit(EditorialDimensions.editorBodyMinimumLineCount...)
                         .accessibilityLabel("editor_body_accessibility")
@@ -150,28 +159,131 @@ struct NoteEditorScreen: View {
         store.uiState.isPinned ? "note_unpin" : "note_pin"
     }
 
-    private var bottomBar: some View {
-        HStack(spacing: EditorialDimensions.spacingRegular) {
+    private var metadataRow: some View {
+        HStack(spacing: EditorialDimensions.spacingMedium) {
+            if store.uiState.isInTrash {
+                EditorialPillBadge(
+                    title: "editor_trash_readonly_badge",
+                    containerColor: EditorialColors.errorContainer,
+                    contentColor: EditorialColors.onErrorContainer
+                )
+            } else {
+                folderChipButton
+            }
+            Spacer()
             Text("editor_word_count \(Int(store.uiState.wordCount))")
                 .font(EditorialTypography.caption)
                 .foregroundStyle(EditorialColors.onSurfaceVariant)
-            Spacer()
-            NavigationLink(value: NavigationDestination.flashcards(noteId: noteIdentifier)) {
-                Label("editor_study_cards \(Int(store.uiState.flashcardCount))", systemImage: "rectangle.stack")
-                    .font(EditorialTypography.button)
-            }
-            Button {
-                isPresentingFlashcardSheet = true
-            } label: {
-                Label("editor_add_card", systemImage: "plus")
-                    .font(EditorialTypography.button)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(EditorialColors.primary)
         }
-        .padding(.horizontal, EditorialDimensions.screenHorizontalPadding)
-        .padding(.vertical, EditorialDimensions.editorBottomBarPadding)
-        .background(.bar)
+    }
+
+    private var resolvedFolderTitle: String {
+        if let folder = currentFolder {
+            return FolderDisplayName.title(for: folder)
+        }
+        let quickNotesId = EntityIdentifier(rawValue: SystemFolderIds.shared.quickNotesFolderId)
+        if currentFolderIdentifier == quickNotesId {
+            return String(localized: "folder_quick_notes")
+        }
+        return String(localized: "editor_folder_chip_fallback")
+    }
+
+    private var folderChipButton: some View {
+        let folder = currentFolder
+        let accentStyle: FolderAccentStyle? = if let folder, folder.isSystemFolder == false {
+            FolderAccentStyle.resolve(accentKey: folder.accentKey, fallbackSeed: folder.name)
+        } else {
+            nil
+        }
+        let containerColor = accentStyle?.container ?? EditorialColors.surface
+        let contentColor = accentStyle?.onContainer ?? EditorialColors.onSurfaceVariant
+
+        return Button {
+            isPresentingMoveSheet = true
+        } label: {
+            HStack(spacing: EditorialDimensions.spacingSmall) {
+                if let accentStyle {
+                    StatusDot(color: accentStyle.accent)
+                } else {
+                    Image(systemName: "folder")
+                        .font(EditorialTypography.badge)
+                        .foregroundStyle(contentColor)
+                }
+                Text(resolvedFolderTitle)
+                    .font(EditorialTypography.badge)
+                    .foregroundStyle(contentColor)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, EditorialDimensions.badgeHorizontalPadding)
+            .padding(.vertical, EditorialDimensions.badgeVerticalPadding)
+            .background(containerColor, in: Capsule())
+            .frame(minHeight: EditorialDimensions.minimumTouchTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("editor_move_to_folder")
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 0) {
+            Divider()
+                .overlay(EditorialColors.outlineVariant)
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: EditorialDimensions.spacingSmall) {
+                        studyCardsAction
+                        if store.uiState.isInTrash == false {
+                            addCardAction(expandsFullWidth: true)
+                        }
+                    }
+                } else {
+                    HStack(spacing: EditorialDimensions.spacingMedium) {
+                        studyCardsAction
+                        if store.uiState.isInTrash == false {
+                            addCardAction(expandsFullWidth: false)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, EditorialDimensions.screenHorizontalPadding)
+            .padding(.vertical, EditorialDimensions.editorBottomBarPadding)
+        }
+        .background(EditorialColors.surfaceLow.ignoresSafeArea(edges: .bottom))
+    }
+
+    private var studyCardsAction: some View {
+        NavigationLink(value: NavigationDestination.flashcards(noteId: noteIdentifier)) {
+            Label("editor_study_cards \(Int(store.uiState.flashcardCount))", systemImage: "rectangle.stack")
+                .font(EditorialTypography.button)
+                .foregroundStyle(EditorialColors.onPrimaryContainer)
+                .multilineTextAlignment(.center)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .frame(maxWidth: .infinity, minHeight: EditorialDimensions.minimumTouchTarget)
+                .padding(.horizontal, EditorialDimensions.spacingRegular)
+                .padding(.vertical, EditorialDimensions.spacingTiny)
+                .background(EditorialColors.primaryContainer, in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func addCardAction(expandsFullWidth: Bool) -> some View {
+        Button {
+            isPresentingFlashcardSheet = true
+        } label: {
+            Label("editor_add_card", systemImage: "plus")
+                .font(EditorialTypography.button)
+                .foregroundStyle(EditorialColors.onPrimary)
+                .multilineTextAlignment(.center)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .frame(
+                    maxWidth: expandsFullWidth ? .infinity : nil,
+                    minHeight: EditorialDimensions.minimumTouchTarget
+                )
+                .padding(.horizontal, EditorialDimensions.spacingRegular)
+                .padding(.vertical, EditorialDimensions.spacingTiny)
+                .background(EditorialColors.primary, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private var moveSheet: some View {
