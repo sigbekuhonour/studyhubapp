@@ -25,6 +25,7 @@ data class NoteListUiState(
     val sortOrder: NoteSortOrder,
     val pendingNavigationNoteId: NoteId?,
     val error: DomainError?,
+    val isCreatingNote: Boolean = false,
 ) {
     val isEmpty: Boolean
         get() = !isLoading && notes.isEmpty()
